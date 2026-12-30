@@ -1,0 +1,7 @@
+.env
+__pycache__/
+data/
+*.zip
+HANDOFF.md
+PROMPTS.md
+UPGRADE.md

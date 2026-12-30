@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Novelo, the Fork Yourself yarn-ball mark">
+  <rect width="64" height="64" rx="14" fill="#0b0e1d"/>
+  <!-- knitting needles -->
+  <line x1="18" y1="6" x2="34" y2="30" stroke="#e8b34b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="46" y1="6" x2="30" y2="30" stroke="#e8b34b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="18" cy="6" r="3.4" fill="#c75b39"/>
+  <circle cx="46" cy="6" r="3.4" fill="#c75b39"/>
+  <!-- yarn ball body: teal/rust wound strands, original Novelo mark -->
+  <circle cx="32" cy="38" r="19" fill="#14666b"/>
+  <path d="M14 32 Q32 22 50 32" fill="none" stroke="#1d8a8f" stroke-width="4"/>
+  <path d="M13.5 40 Q32 30 50.5 40" fill="none" stroke="#c75b39" stroke-width="4"/>
+  <path d="M16 48 Q32 39 48 48" fill="none" stroke="#e8b34b" stroke-width="3.4"/>
+  <path d="M22 21 Q28 38 22 55" fill="none" stroke="#0e4a4e" stroke-width="3.4"/>
+  <path d="M42 21 Q36 38 42 55" fill="none" stroke="#0e4a4e" stroke-width="3.4"/>
+  <!-- mismatched button eyes + stitched mouth -->
+  <circle cx="26" cy="36" r="2.6" fill="#f2ead8"/>
+  <circle cx="38" cy="36" r="2.1" fill="#17130a"/>
+  <path d="M27 44 l3 3 l3-3 l3 3" fill="none" stroke="#f2ead8" stroke-width="2" stroke-linecap="round"/>
+  <!-- forked thread -->
+  <path d="M32 57 q-8 4-14 1 M32 57 q8 4 14 1" fill="none" stroke="#e8b34b" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

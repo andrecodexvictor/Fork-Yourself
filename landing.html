@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fork Yourself — Three Sweaters, One Decision</title>
+<meta name="description" content="A personal agent that lives the 'what if' before you choose. Checkpoint your values, fork into Stay / Leap / Leap in 6 months on Fly.io Sprites, merge the lessons. Don't decide alone. Fork yourself.">
+<meta name="theme-color" content="#0b0e1d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+/* ============ Fork Yourself identity system v2 ============
+   Novelo-centered tokens. Indigo night, teal/rust yarn, gold thread. */
+:root{
+  --night:#0b0e1d; --night-2:#10142a; --panel:#161b36; --panel-2:#1b2142;
+  --ink:#f4ecd9; --muted:#c9c2ae; --faint:#9a94ae;
+  --gold:#e8b34b; --gold-ink:#17130a;
+  --teal:#1d8a8f; --teal-deep:#14666b; --rust:#c75b39; --cream:#f4ead5;
+  --stay:#d8c7a3; --leap:#e63946; --later:#ffb703;
+  --line:#2c3358; --focus:#ffd97a;
+  --radius:20px; --radius-s:12px;
+  --font-display:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 520px at 85% -10%,rgba(29,138,143,.28),transparent 60%),
+  radial-gradient(900px 480px at -10% 12%,rgba(199,91,57,.20),transparent 55%),
+  var(--night);
+  color:var(--ink);font-family:var(--font-body);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 20px 84px}
+::selection{background:var(--gold);color:var(--gold-ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+a{color:var(--gold)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:11px 20px;
+  border:1.5px solid var(--gold);background:transparent;color:var(--gold);
+  transition:transform .15s ease,background .15s ease,color .15s ease}
+button:hover{transform:translateY(-1px)}
+button.primary{background:var(--gold);color:var(--gold-ink);font-weight:700;border-color:var(--gold)}
+button.primary:hover{background:#f2c464}
+button[disabled]{opacity:.55;cursor:wait;transform:none}
+button[aria-pressed="true"]{background:var(--teal-deep);color:#fff;border-color:var(--teal)}
+
+/* header / brand */
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;border-radius:12px}
+.brand .name{font-family:var(--font-display);font-size:20px;letter-spacing:.02em}
+.brand .sub{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;margin:48px 0 8px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold);margin:0 0 14px}
+h1{font-size:clamp(44px,7.2vw,82px);margin:0 0 18px}
+h1 em{color:var(--gold);font-style:italic}
+.story{font-size:clamp(18px,2.4vw,23px);color:var(--muted);margin:0 0 18px}
+.story strong{color:var(--ink)}
+.tagline{font-family:var(--font-display);font-size:24px;margin:0 0 22px}
+.tagline .t-stay{color:var(--stay)} .tagline .t-leap{color:#ff7a86} .tagline .t-later{color:var(--later)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-figure{margin:0;position:relative}
+.hero-figure img{width:100%;display:block;border-radius:26px;border:1px solid var(--line);
+  box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hero-figure figcaption{text-align:center;color:var(--muted);margin-top:12px;font-size:14.5px}
+.thread{height:54px;width:100%;display:block;margin:6px 0 0}
+.thread path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 6;
+  animation:threadflow 3.2s linear infinite}
+@keyframes threadflow{to{stroke-dashoffset:-52}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);background:rgba(22,27,54,.7)}
+.chip b{color:var(--ink)}
+
+/* sections */
+section{margin:44px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);margin:0}
+.sec-head .kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11.5px}
+.lede{color:var(--muted);max-width:780px;margin:6px 0 20px}
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.stitch{border-top:2px dashed rgba(232,179,75,.45);margin:26px 0 0;padding-top:20px}
+
+/* form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input,textarea{font:inherit;color:var(--ink);background:var(--night-2);
+  border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 14px;width:100%}
+input:focus,textarea:focus{border-color:var(--gold);outline:2px solid rgba(232,179,75,.5)}
+textarea{resize:vertical;min-height:52px}
+.hint{font-size:12.5px;color:var(--faint)}
+.run-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.note{color:var(--muted);font-size:14px;flex:1;min-width:240px}
+.status{font-family:var(--font-mono);font-size:13px;color:var(--gold)}
+.error{color:#ff9aa5}
+
+/* timeline cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--card-accent,var(--gold))}
+.card[data-key="stay"]{--card-accent:var(--stay)}
+.card[data-key="leap"]{--card-accent:var(--leap)}
+.card[data-key="later"]{--card-accent:var(--later)}
+.card.chosen{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,179,75,.55),0 18px 44px rgba(0,0,0,.45)}
+.card .sweater svg{width:100%;height:auto;display:block}
+.card h3{margin:0;font-size:29px}
+.card .role{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.diary{margin:0;padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:15px}
+.diary b{color:var(--gold);font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em}
+.letter{font-family:var(--font-display);font-style:italic;border-left:3px solid var(--gold);
+  padding-left:14px;margin:0;color:var(--ink)}
+details{border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--gold);font-size:14px}
+details ul{margin:10px 0 4px;padding-left:19px;color:var(--muted);font-size:14.5px;display:grid;gap:5px}
+details h4{margin:14px 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.card .choose{margin-top:auto;align-self:flex-start}
+
+/* decision map */
+.bars{display:grid;gap:16px}
+.metric h4{margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 36px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.bar{height:11px;background:#262c4a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .7s ease}
+.bar .b-stay{background:var(--stay)} .bar .b-leap{background:var(--leap)} .bar .b-later{background:var(--later)}
+.disagree{display:flex;gap:10px;align-items:flex-start;margin-top:20px;color:var(--muted)}
+.disagree .ok{color:#7be0a3;font-weight:700} .disagree .bad{color:#ff9aa5;font-weight:700}
+
+/* merge */
+.merge{text-align:center;border:1.5px dashed rgba(232,179,75,.65);border-radius:26px;
+  padding:40px 24px;background:radial-gradient(640px 300px at 50% 0%,rgba(232,179,75,.14),transparent 65%),var(--panel)}
+.merge svg{max-width:320px;width:100%}
+.merge .lessons{text-align:left;max-width:640px;margin:18px auto;color:var(--muted);display:grid;gap:8px}
+.closing{font-family:var(--font-display);font-size:clamp(27px,4.4vw,42px);margin:14px 0 4px}
+.ceremony{color:var(--muted);max-width:680px;margin:10px auto}
+
+/* proof */
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.proof-card{background:var(--night-2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.proof-card h4{margin:0 0 6px;font-size:15px}
+.proof-card p{margin:0;color:var(--muted);font-size:14px}
+.mono{font-family:var(--font-mono);font-size:13px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;border:1px solid var(--teal);color:#8fe3e8;margin-bottom:8px}
+.badge.warn{border-color:var(--rust);color:#ffb59d}
+.receipts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.receipts li{background:var(--night-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.receipts b{color:var(--ink)}
+
+/* share */
+.share-box{width:100%;min-height:96px;font-size:15px}
+footer{color:var(--muted);margin-top:64px;line-height:1.65;border-top:1px dashed var(--line);padding-top:26px}
+footer .dual b{color:var(--ink)}
+
+/* ===== Sweater Mode: gloriously tacky, still readable ===== */
+body.sweater{background:repeating-linear-gradient(45deg,#0b5d1e 0 44px,#8f1020 44px 88px,#123a8f 88px 132px)}
+body.sweater .wrap{background:rgba(255,243,205,.97);color:#38104f;border:8px dashed #e63946;
+  border-radius:30px;margin-top:16px;margin-bottom:16px}
+body.sweater .story,body.sweater .lede,body.sweater .diary,body.sweater .note,
+body.sweater footer,body.sweater .ceremony,body.sweater .merge .lessons,
+body.sweater .proof-card p,body.sweater details ul{color:#5b2a86}
+body.sweater .panel,body.sweater .card{background:#fff7ae;border:5px dotted #06d6a0;color:#38104f}
+body.sweater .proof-card,body.sweater .receipts li{background:#ffe0f2;border-color:#ffb703;color:#5b2a86}
+body.sweater input,body.sweater textarea{background:#fff;color:#38104f;border:3px solid #8338ec}
+body.sweater label,body.sweater .brand .sub,body.sweater .card .role{color:#7b2d8b}
+body.sweater h1 em{color:#e63946;text-shadow:3px 3px #06d6a0}
+body.sweater .merge{background:#ffe0f2;border:8px groove #ffb703}
+body.sweater .letter{color:#38104f;border-left-color:#e63946}
+body.sweater .chip{background:#fff;color:#5b2a86;border-color:#e63946}
+body.sweater .chip b{color:#38104f}
+body.sweater button{border-color:#e63946;color:#b3001b}
+body.sweater button.primary{background:#e63946;color:#fff;border-color:#e63946}
+body.sweater summary{color:#b3001b}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:22px;margin-top:32px}
+  .form-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:112px 1fr 32px}
+  .panel{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .thread path{animation:none}
+  button,.bar i{transition:none}
+}
+/* A single thread connects the checkpoint to three lives. */
+.hero{grid-template-columns:1.12fr 1fr;gap:32px;margin-top:42px}
+h1{font-size:clamp(44px,5vw,70px);letter-spacing:-.04em}
+.hero .story{font:25px/1.32 var(--font-display)}
+.hero .lede{font-size:17px}
+.hero-figure{isolation:isolate;text-align:center;background:radial-gradient(ellipse,#22365a80,transparent 70%);color:var(--ink);padding:12px;border-radius:28px}
+.hero-figure figcaption{font:13px var(--font-mono);color:var(--gold)}
+.ball{width:132px;height:146px;margin:0 auto;background:url(assets/mascot.webp) 2% 1% / 297% auto;mask-image:radial-gradient(ellipse at 50% 50%,black 55%,transparent 73%)}
+.triplets{aspect-ratio:2.19;position:relative;overflow:hidden;mask-image:linear-gradient(transparent,#000 12%,#000 87%,transparent)}
+.triplets img{position:absolute;top:-96%;border:none;border-radius:0;box-shadow:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.thread{height:auto;margin:4px auto -5%;filter:drop-shadow(0 0 4px #fff5)}
+#branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));line-height:1.4}
+#branches div{animation:knit .55s both}
+#branches div:nth-child(2){animation-delay:.18s}
+#branches div:nth-child(3){animation-delay:.36s}
+@keyframes knit{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#branches b{font: bold 19px Georgia;color:var(--stay)}
+#branches div:nth-child(2) b{color:#ff7984}
+#branches div:nth-child(3) b{color:var(--later)}
+#branches span,#branches small{font:11px/1.5 var(--font-mono);display:block;overflow-wrap:anywhere}
+#branches small{color:#9cded2}
+#wake{padding:6px 14px;margin-top:14px;font-size:14px}
+#editPanel{padding:17px 0;border-bottom:1px dashed #987d4d}
+#editPanel>summary{font-size:18px}
+#run{margin-top:24px}
+#identity,.receipts li,.proof-card,pre,.card,.hero>*{overflow-wrap:anywhere;min-width:0}
+pre{white-space:pre-wrap}
+.card .sweater svg{max-height:250px}
+body.sweater .hero-figure{background:#151b38;border:5px double #e63946}
+body.sweater #wake{color:#fff7ae}
+body.sweater :is(.status,.hint,.eyebrow,.kicker,.metric h4,.diary b,.disagree,.ok,.badge,.bad,a,.note,details h4){color:#702172}
+body.sweater .bar-row,body.sweater .closing{color:#38104f}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-figure{width:min(500px,100%);margin:auto}.grid{grid-template-columns:1fr}.brand .sub{display:none}}
+@media(max-width:540px){.wrap{padding:15px 12px}.brand .name{font-size:16px}.brand img{width:30px;height:30px}.brand{gap:6px}header{gap:4px}#sweaterToggle{font-size:13px;padding:7px}.hero{margin-top:28px;gap:10px}.hero-figure{padding:4px}#branches span{font-size:10px}.hero h1{font-size:11vw}.hero .story{font-size:21px}.note{min-width:0;flex-basis:100%}.proof-grid{grid-template-columns:1fr}.panel{padding:14px}.disagree{display:block}.disagree span{display:block}.bar-row{grid-template-columns:86px 1fr 26px}.merge{padding:18px 10px}.field{min-width:0}.ball{width:90px;height:102px}}
+@media(prefers-reduced-motion:reduce){#branches div{animation:none}}
+body.sweater .story strong,body.sweater .receipts b,body.sweater .badge{color:#38104f}
+body.sweater #sweaterToggle{background:#124644;color:white}
+body.sweater button.primary{background:#bb1431;border-color:#bb1431}
+body.sweater .choose[aria-pressed=true]{color:white}
+body.sweater .card.chosen{border-color:#be1838}
+body.sweater .badge{background:#f8ceff}
+.merge .lessons{list-style:none;padding:0}
+#branches span{font-size:clamp(10px,1vw,13px)}
+#branches small{font-size:12px}
+@media (max-width:540px){#branches span{font-size:10px}}
+#mergedSweater svg{animation:reknit .55s ease-out}
+#mergedSweater[data-choice=leap]{filter:drop-shadow(0 0 24px #e639466e)}
+#mergedSweater[data-choice=stay]{filter:drop-shadow(0 0 24px #d8c7a34a)}
+#mergedSweater[data-choice=later]{filter:drop-shadow(0 0 24px #ffb70348)}
+@keyframes reknit{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){#mergedSweater svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Novelo yarn-ball logo" width="44" height="44">
+      <div><span class="name">Fork Yourself</span>
+      <span class="sub">Fly.io Hackmas · personal agent on a Sprite</span></div>
+    </div>
+    <button id="sweaterToggle" type="button" aria-pressed="false">🧶 Sweater Mode</button>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">New Year's Eve · Three sweaters, one decision</p>
+      <h1>Don't decide alone.<br><em>Fork yourself.</em></h1>
+      <p class="story">On December 31st, Maya asks, <strong>“Should I quit my job to start a company?”</strong></p>
+      <p class="lede">One self, three possible lives. Each lives 90 days, challenges the others and sends you a letter. You choose the ending.</p>
+      <div class="hero-cta">
+        <button class="primary" id="heroRun" type="button">Run the New Year's Eve decision →</button>
+        <button id="heroProof" type="button">See proof ↓</button>
+      </div>
+      <p id="wakeStatus" role="status" class="status"></p>
+      <a href="#run" id="edit">Edit the fictional scenario</a>
+    </div>
+    <figure class="hero-figure">
+      <div class="ball" role="img" aria-label="Novelo, a ball of teal and rust yarn with button eyes"></div>
+      <figcaption id="checkpoint">Checkpoint plan · base_self.json</figcaption>
+      <svg class="thread" viewBox="0 0 600 64" aria-hidden="true">
+        <path d="M300 0 C300 38 100 15 100 64" stroke="#91f8ef"/>
+        <path d="M300 0 V64" stroke="#ff775b"/>
+        <path d="M300 0 C300 38 500 15 500 64" stroke="#ffb703"/>
+      </svg>
+      <div class="triplets"><img src="assets/mascot.webp" alt="Novelo in three sweaters, one for each decision"></div>
+      <div id="branches"></div>
+      <button type="button" id="wake">Wake the clones</button>
+    </figure>
+  </div>
+  <section aria-label="Run your decision" id="run"><details id="editPanel">
+    <summary>01 &nbsp; / &nbsp; Customize the decision</summary>
+    <p class="lede">Explore Maya’s career decision with fictional details only. Edits run as a local simulation on this server. Only the original Maya scenario can reach the fork services and Box.</p>
+    <form class="panel" id="runForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="decision">The decision</label>
+          <input id="decision" name="decision" maxlength="280" required
+                 value="Should I quit my job to start a company?">
+        </div>
+        <div class="field">
+          <label for="values">Values (comma-separated)</label>
+          <input id="values" value="autonomy, craft, financial calm, time with family">
+        </div>
+        <div class="field">
+          <label for="constraints">Constraints (comma-separated)</label>
+          <input id="constraints" value="No external funding assumed, Keep 3 months reserve, Must have kill criteria">
+        </div>
+        <div class="field">
+          <label for="budget">Budget saved (USD)</label>
+          <input id="budget" type="number" min="0" max="10000000" step="100" value="13200">
+        </div>
+        <div class="field">
+          <label for="burn">Monthly burn (USD)</label>
+          <input id="burn" type="number" min="0" max="1000000" step="50" value="2200">
+          <span class="hint" id="runwayHint"></span>
+        </div>
+        <div class="field">
+          <label for="deadline">Decide by</label>
+          <input id="deadline" type="date" value="2027-01-31">
+        </div>
+        <div class="field">
+          <label for="assumptions">Assumptions (comma-separated)</label>
+          <input id="assumptions" value="First revenue possible by day 60-90, A comparable job is reachable again">
+        </div>
+      </div>
+      <div class="run-row">
+        <button class="primary" id="runBtn" type="submit">Simulate these changes</button>
+        <span class="note">Explore trade-offs. These stories do not predict the future.</span>
+      </div>
+      <p class="status" id="runStatus" role="status" aria-live="polite"></p>
+    </form></details>
+  </section>
+
+  <section aria-label="Timelines" id="timelinesSection">
+    <div class="sec-head"><span class="kicker">02 · Fork</span><h2>Three lives, lived</h2></div>
+    <p class="lede">Each clone knits a sweater that encodes its timeline: Stay is beige
+    and symmetrical with one loose thread of regret; Leap is chaotic, chart rising,
+    hole at month two; Later is half-and-half, stitched down the middle.
+    Read the cuff from top to bottom. Red measures downside, gold measures regret and teal measures reversibility.</p>
+    <div class="grid" id="timelines"></div>
+  </section>
+
+  <section aria-label="Decision map">
+    <div class="sec-head"><span class="kicker">03 · Argue</span><h2>The decision map</h2></div>
+    <p class="lede">Not “do X”. Five measures — upside, downside, reversibility, regret,
+    and the value of waiting. The useful question is which error you can undo,
+    and which regret you refuse to carry.</p>
+    <div class="panel">
+      <div class="bars" id="bars"></div>
+      <div class="disagree" id="disagree"></div>
+    </div>
+  </section>
+
+  <section aria-label="Merge ritual" id="mergeSection">
+    <div class="sec-head"><span class="kicker">04 · Merge</span><h2>Choose, absorb, wear it</h2></div>
+    <div class="merge">
+      <div id="mergedSweater" aria-hidden="true"></div>
+      <p class="ceremony" id="ceremony"></p>
+      <ul class="lessons" id="lessons"></ul>
+      <p class="closing">I lived three lives. I'm wearing the decision.</p>
+      <p class="note" id="ugliness"></p>
+      <button class="primary" id="copyEnding">Copy my ending</button>
+      <p class="status" id="copyStatus" role="status"></p>
+    </div>
+  </section>
+
+  <section aria-label="Proof" id="proof">
+    <div class="sec-head"><span class="kicker">Receipts, not vibes</span><h2>What's real here</h2></div>
+    <p class="lede" id="identity">Service names show the intended route. A matching fingerprint means the workers read the same fictional self.</p>
+    <div class="proof-grid" id="proofGrid"></div>
+    <div class="panel stitch">
+      <h3 style="margin-top:0">Dossier receipts from the last run</h3>
+      <p class="note" id="boxMode">Run a decision to generate receipts.</p>
+      <ul class="receipts" id="receipts"></ul>
+      <p class="status" id="forkMode"></p>
+    </div>
+  </section>
+
+  <section aria-label="Share">
+    <div class="sec-head"><span class="kicker">05 · Share</span><h2>Your run in a nutshell</h2></div>
+    <div class="panel">
+      <label for="shareBox">Review before sharing</label>
+      <textarea class="share-box" id="shareBox" readonly></textarea>
+      <div class="run-row">
+        <button id="copyShare" type="button">Copy summary</button>
+        <span class="note" id="copyNote">Nothing is posted automatically.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Novelo is an original yarn creature. This story uses fictional inputs. A merge keeps the lessons without changing the infrastructure.</p>
+    <p class="mono">Don't decide alone. Fork yourself.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEEDED={"base_self":{"decision":"Should I quit my job to start a company?","persona_name":"Maya (fictional demo persona)","values":["autonomy","craft","financial calm","time with family"],"constraints":["No external funding assumed","Must keep at least 3 months of expenses in reserve","Decision must be reversible or have a kill criteria"],"budget_usd":13200,"monthly_burn_usd":2200,"deadline":"2027-01-31","assumptions":["Current salary covers monthly burn with a small surplus","First customer revenue is possible but not guaranteed by day 60","A comparable job could be found again within 3 months"],"options":["Stay","Leap","Leap in 6 months"],"runway_months":6.0,"checkpoint_note":"Sprite checkpoints capture filesystem and services, not process memory."},"dossiers":[{"key":"stay","name":"Stay","diary":[{"when":"Day 1","entry":"I kept the salary. I also kept wondering. I circled 2027-01-31 on my calendar."},{"when":"Day 30","entry":"Calm bank account, restless evenings. I started sketching the company at night and resenting the sketch for not being real."},{"when":"Day 60","entry":"A promotion conversation went nowhere. The safety I protected is real; so is the itch."},{"when":"Day 90","entry":"Nothing broke. That is the problem and the gift. I am stable, and I still do not know."}],"costs":["Opportunity cost: 90 days of building deferred","Emotional cost: regret score stays high while runway (6.0 months) sits unused","I weighed autonomy against time with family."],"risks":["Comfort quietly becomes the decision","Skills and energy cool down"],"what_must_be_true":["The current path still teaches something worth learning","Waiting produces information, not just delay","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["If day 90 feels identical to day 1, this timeline dies and Leap takes over"],"attacks":["Leap: you need a paying customer. 60 days without sales leave us $8,800. Can we still protect $6,600?","Later: if 10 interviews yield zero interest, why spend another 3 months waiting?"],"letter":"Dear present me: I protected us. Nothing went wrong, and I need you to notice that 'nothing went wrong' is not the same as 'it went right'. Do not let my calm become your excuse forever.","scores":{"upside":4.0,"downside":3.0,"reversibility":9.0,"regret":7.0,"value_of_waiting":5.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Stay sweater\">\n  <defs><clipPath id=\"clip-stay\"><path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\"/><\/clipPath><\/defs>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"#f4ead5\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <g clip-path=\"url(#clip-stay)\">\n    <rect x=\"100\" y=\"95\" width=\"200\" height=\"18\" fill=\"#d8c7a3\"/>\n<rect x=\"100\" y=\"115\" width=\"200\" height=\"18\" fill=\"#b8a67e\"/>\n<rect x=\"100\" y=\"135\" width=\"200\" height=\"18\" fill=\"#efe6d0\"/>\n<rect x=\"100\" y=\"155\" width=\"200\" height=\"18\" fill=\"#8f7f5c\"/>\n<rect x=\"100\" y=\"175\" width=\"200\" height=\"18\" fill=\"#d8c7a3\"/>\n<rect x=\"100\" y=\"195\" width=\"200\" height=\"18\" fill=\"#b8a67e\"/>\n<rect x=\"100\" y=\"215\" width=\"200\" height=\"18\" fill=\"#efe6d0\"/>\n<rect x=\"100\" y=\"235\" width=\"200\" height=\"18\" fill=\"#8f7f5c\"/>\n<rect x=\"100\" y=\"255\" width=\"200\" height=\"18\" fill=\"#d8c7a3\"/>\n<rect x=\"100\" y=\"275\" width=\"200\" height=\"18\" fill=\"#b8a67e\"/>\n<rect x=\"100\" y=\"295\" width=\"200\" height=\"18\" fill=\"#efe6d0\"/>\n<rect x=\"100\" y=\"315\" width=\"200\" height=\"18\" fill=\"#8f7f5c\"/>\n  <\/g>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <path d=\"M150 40 Q200 75 250 40\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"6\"/>\n  <path d=\"M292 318 q26 18 12 34 q-12 14 4 24\" fill=\"none\" stroke=\"#8f7f5c\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/><circle cx=\"308\" cy=\"378\" r=\"4\" fill=\"#8f7f5c\"/><rect x=\"118\" y=\"305\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"306\" width=\"48.0\" height=\"4\" rx=\"2\" fill=\"#ff6272\"/><rect x=\"118\" y=\"313\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"314\" width=\"112.0\" height=\"4\" rx=\"2\" fill=\"#ffc44d\"/><rect x=\"118\" y=\"321\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"322\" width=\"144.0\" height=\"4\" rx=\"2\" fill=\"#44e5cc\"/>\n  <text x=\"200\" y=\"392\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"17\" fill=\"currentColor\">Stay<\/text>\n<\/svg>","source":"deterministic-template"},{"key":"leap","name":"Leap","diary":[{"when":"Day 1","entry":"I resigned. My hands shook; then, strangely, they stopped."},{"when":"Day 30","entry":"First prototype, first honest no from a customer. Better than a year of polite maybe."},{"when":"Day 60","entry":"No revenue yet. After two months I have $8,800 left. My reserve is $6,600. This is the hole in the sweater."},{"when":"Day 90","entry":"First paying customer. Small money, enormous signal: someone chose this."}],"costs":["Burn: about $2,200/month against $13,200 saved","Reserve floor: stop before savings fall below $6,600 (3 months)","I weighed autonomy against time with family."],"risks":["Revenue arrives after the reserve floor","Isolation and decision fatigue"],"what_must_be_true":["A customer pays by around day 60-90","A comparable job remains reachable if this fails","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["If no paying customer by day 90, or savings hit the reserve floor, this timeline dies with honor"],"attacks":["Stay: you assume waiting teaches us something. What will 90 days teach us if we never ship?","Later: what if the date slips after 6 months of evening work?"],"letter":"Dear present me: month two will scare you. It scared me too. But I would rather hand you a scar and a customer than a perfect spreadsheet and a question you ask every December 31st.","scores":{"upside":9.0,"downside":7.5,"reversibility":4.0,"regret":4.0,"value_of_waiting":2.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Leap sweater\">\n  <defs><clipPath id=\"clip-leap\"><path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\"/><\/clipPath><\/defs>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"#f4ead5\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <g clip-path=\"url(#clip-leap)\">\n    <polyline points=\"100,95 125,113 150,95 175,113 200,95 225,113 250,95 275,113 300,95\" fill=\"none\" stroke=\"#e63946\" stroke-width=\"12\"/>\n<polyline points=\"100,117 125,139 150,117 175,139 200,117 225,139 250,117 275,139 300,117\" fill=\"none\" stroke=\"#ffb703\" stroke-width=\"16\"/>\n<polyline points=\"100,143 125,165 150,143 175,165 200,143 225,165 250,143 275,165 300,143\" fill=\"none\" stroke=\"#118ab2\" stroke-width=\"16\"/>\n<polyline points=\"100,169 125,191 150,169 175,191 200,169 225,191 250,169 275,191 300,169\" fill=\"none\" stroke=\"#06d6a0\" stroke-width=\"16\"/>\n<polyline points=\"100,195 125,213 150,195 175,213 200,195 225,213 250,195 275,213 300,195\" fill=\"none\" stroke=\"#8338ec\" stroke-width=\"12\"/>\n<polyline points=\"100,217 125,239 150,217 175,239 200,217 225,239 250,217 275,239 300,217\" fill=\"none\" stroke=\"#e63946\" stroke-width=\"16\"/>\n<polyline points=\"100,243 125,269 150,243 175,269 200,243 225,269 250,243 275,269 300,243\" fill=\"none\" stroke=\"#ffb703\" stroke-width=\"20\"/>\n<polyline points=\"100,273 125,299 150,273 175,299 200,273 225,299 250,273 275,299 300,273\" fill=\"none\" stroke=\"#118ab2\" stroke-width=\"20\"/>\n<polyline points=\"100,303 125,317 150,303 175,317 200,303 225,317 250,303 275,317 300,303\" fill=\"none\" stroke=\"#06d6a0\" stroke-width=\"8\"/>\n<polyline points=\"100,321 125,347 150,321 175,347 200,321 225,347 250,321 275,347 300,321\" fill=\"none\" stroke=\"#8338ec\" stroke-width=\"20\"/>\n  <\/g>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <path d=\"M150 40 Q200 75 250 40\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"6\"/>\n  <polyline points=\"120,300 165,285 205,240 245,205 285,150\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"238\" cy=\"262\" rx=\"17\" ry=\"11\" fill=\"#1b1b2f\"/><text x=\"238\" y=\"292\" text-anchor=\"middle\" font-size=\"11\" fill=\"#fff\">month 2<\/text><rect x=\"118\" y=\"305\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"306\" width=\"120.0\" height=\"4\" rx=\"2\" fill=\"#ff6272\"/><rect x=\"118\" y=\"313\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"314\" width=\"64.0\" height=\"4\" rx=\"2\" fill=\"#ffc44d\"/><rect x=\"118\" y=\"321\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"322\" width=\"64.0\" height=\"4\" rx=\"2\" fill=\"#44e5cc\"/>\n  <text x=\"200\" y=\"392\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"17\" fill=\"currentColor\">Leap<\/text>\n<\/svg>","source":"deterministic-template"},{"key":"later","name":"Leap in 6 months","diary":[{"when":"Day 1","entry":"I did not quit. I set a date, which is different from someday."},{"when":"Day 30","entry":"Evenings became a lab: landing page, ten customer calls, one waitlist."},{"when":"Day 60","entry":"I called 10 people after work. Two asked for a price. Neither has paid."},{"when":"Day 90","entry":"Halfway to the leap, with proof. The fear is smaller because the unknowns are."}],"costs":["Six months of evenings","Slower start than Leap; competitors do not wait","I weighed autonomy against time with family."],"risks":["Preparation becomes procrastination with better branding","Energy split between job and company"],"what_must_be_true":["The six months produce evidence: customers, savings, a date that holds","The leap date is fixed before motivation negotiates","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["If by month 3 there is no customer evidence, re-decide instead of drifting"],"attacks":["Leap: after 90 days without revenue, we'd have $6,600 against a $6,600 reserve.","Stay: by day 90, what evidence will you have beyond another 3 paychecks?"],"letter":"Dear present me: I bought information with time, and time was the cheapest currency we had. Just promise me the date stays a date.","scores":{"upside":8.0,"downside":5.0,"reversibility":7.0,"regret":5.0,"value_of_waiting":8.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Leap in 6 months sweater\">\n  <defs><clipPath id=\"clip-later\"><path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\"/><\/clipPath><\/defs>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"#f4ead5\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <g clip-path=\"url(#clip-later)\">\n    <rect x=\"100\" y=\"95\" width=\"100\" height=\"26\" fill=\"#d8c7a3\"/>\n<rect x=\"200\" y=\"95\" width=\"100\" height=\"26\" fill=\"#e63946\"/>\n<rect x=\"100\" y=\"125\" width=\"100\" height=\"22\" fill=\"#e63946\"/>\n<rect x=\"200\" y=\"125\" width=\"100\" height=\"22\" fill=\"#118ab2\"/>\n<rect x=\"100\" y=\"151\" width=\"100\" height=\"18\" fill=\"#d8c7a3\"/>\n<rect x=\"200\" y=\"151\" width=\"100\" height=\"18\" fill=\"#efe6d0\"/>\n<rect x=\"100\" y=\"173\" width=\"100\" height=\"26\" fill=\"#e63946\"/>\n<rect x=\"200\" y=\"173\" width=\"100\" height=\"26\" fill=\"#ffb703\"/>\n<rect x=\"100\" y=\"203\" width=\"100\" height=\"14\" fill=\"#d8c7a3\"/>\n<rect x=\"200\" y=\"203\" width=\"100\" height=\"14\" fill=\"#e63946\"/>\n<rect x=\"100\" y=\"221\" width=\"100\" height=\"26\" fill=\"#e63946\"/>\n<rect x=\"200\" y=\"221\" width=\"100\" height=\"26\" fill=\"#118ab2\"/>\n<rect x=\"100\" y=\"251\" width=\"100\" height=\"14\" fill=\"#d8c7a3\"/>\n<rect x=\"200\" y=\"251\" width=\"100\" height=\"14\" fill=\"#efe6d0\"/>\n<rect x=\"100\" y=\"269\" width=\"100\" height=\"22\" fill=\"#e63946\"/>\n<rect x=\"200\" y=\"269\" width=\"100\" height=\"22\" fill=\"#ffb703\"/>\n<rect x=\"100\" y=\"295\" width=\"100\" height=\"22\" fill=\"#d8c7a3\"/>\n<rect x=\"200\" y=\"295\" width=\"100\" height=\"22\" fill=\"#e63946\"/>\n<rect x=\"100\" y=\"321\" width=\"100\" height=\"14\" fill=\"#e63946\"/>\n<rect x=\"200\" y=\"321\" width=\"100\" height=\"14\" fill=\"#118ab2\"/>\n  <\/g>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <path d=\"M150 40 Q200 75 250 40\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"6\"/>\n  <line x1=\"200\" y1=\"80\" x2=\"200\" y2=\"330\" stroke=\"#1b1b2f\" stroke-width=\"4\" stroke-dasharray=\"8 6\"/><rect x=\"118\" y=\"305\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"306\" width=\"80.0\" height=\"4\" rx=\"2\" fill=\"#ff6272\"/><rect x=\"118\" y=\"313\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"314\" width=\"80.0\" height=\"4\" rx=\"2\" fill=\"#ffc44d\"/><rect x=\"118\" y=\"321\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"322\" width=\"112.0\" height=\"4\" rx=\"2\" fill=\"#44e5cc\"/>\n  <text x=\"200\" y=\"392\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"17\" fill=\"currentColor\">Leap in 6 months<\/text>\n<\/svg>","source":"deterministic-template"}],"disagreement_check":{"ok":true,"total_attacks":6,"regret_spread":3.0,"rule":"Clones must disagree with numbers and premises. Easy consensus = weak run."},"decision_map":{"upside":{"Stay":4.0,"Leap":9.0,"Leap in 6 months":8.0},"downside":{"Stay":3.0,"Leap":7.5,"Leap in 6 months":5.0},"reversibility":{"Stay":9.0,"Leap":4.0,"Leap in 6 months":7.0},"regret":{"Stay":7.0,"Leap":4.0,"Leap in 6 months":5.0},"value_of_waiting":{"Stay":5.0,"Leap":2.0,"Leap in 6 months":8.0}},"merge":{"ugliness":46,"chosen_timeline":"Leap in 6 months","lessons_absorbed":["From Stay: If day 90 feels identical to day 1, this timeline dies and Leap takes over","From Leap: If no paying customer by day 90, or savings hit the reserve floor, this timeline dies with honor"],"ceremony":"Keep one path and carry the other two lessons with you. This choice changes the story only. It leaves the Sprites untouched.","merged_sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Merged: wearing the decision sweater\">\n  <defs><clipPath id=\"clip-merged\"><path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\"/><\/clipPath><\/defs>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"#f4ead5\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <g clip-path=\"url(#clip-merged)\">\n    <rect x=\"100\" y=\"95\" width=\"200\" height=\"22\" fill=\"#e63946\"/>\n<circle cx=\"114\" cy=\"106\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"158\" cy=\"106\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"191\" cy=\"106\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"225\" cy=\"106\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"269\" cy=\"106\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"121\" width=\"200\" height=\"26\" fill=\"#06d6a0\"/>\n<circle cx=\"124\" cy=\"134\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"161\" cy=\"134\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"194\" cy=\"134\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"225\" cy=\"134\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"261\" cy=\"134\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"151\" width=\"200\" height=\"26\" fill=\"#ffb703\"/>\n<circle cx=\"121\" cy=\"164\" r=\"7\" fill=\"#e63946\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"150\" cy=\"164\" r=\"7\" fill=\"#e63946\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"193\" cy=\"164\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"229\" cy=\"164\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"258\" cy=\"164\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"181\" width=\"200\" height=\"18\" fill=\"#8338ec\"/>\n<circle cx=\"120\" cy=\"190\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"150\" cy=\"190\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"193\" cy=\"190\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"233\" cy=\"190\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"270\" cy=\"190\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"203\" width=\"200\" height=\"14\" fill=\"#118ab2\"/>\n<circle cx=\"119\" cy=\"210\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"152\" cy=\"210\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"192\" cy=\"210\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"234\" cy=\"210\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"263\" cy=\"210\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"221\" width=\"200\" height=\"18\" fill=\"#ff70a6\"/>\n<circle cx=\"115\" cy=\"230\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"160\" cy=\"230\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"194\" cy=\"230\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"228\" cy=\"230\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"262\" cy=\"230\" r=\"7\" fill=\"#e63946\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"243\" width=\"200\" height=\"18\" fill=\"#e63946\"/>\n<circle cx=\"126\" cy=\"252\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"160\" cy=\"252\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"198\" cy=\"252\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"230\" cy=\"252\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"269\" cy=\"252\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"265\" width=\"200\" height=\"18\" fill=\"#06d6a0\"/>\n<circle cx=\"123\" cy=\"274\" r=\"7\" fill=\"#e63946\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"158\" cy=\"274\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"186\" cy=\"274\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"231\" cy=\"274\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"268\" cy=\"274\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"287\" width=\"200\" height=\"18\" fill=\"#ffb703\"/>\n<circle cx=\"120\" cy=\"296\" r=\"7\" fill=\"#118ab2\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"151\" cy=\"296\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"191\" cy=\"296\" r=\"7\" fill=\"#06d6a0\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"225\" cy=\"296\" r=\"7\" fill=\"#ffb703\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"270\" cy=\"296\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<rect x=\"100\" y=\"309\" width=\"200\" height=\"26\" fill=\"#8338ec\"/>\n<circle cx=\"122\" cy=\"322\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"157\" cy=\"322\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"194\" cy=\"322\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"231\" cy=\"322\" r=\"7\" fill=\"#ff70a6\" stroke=\"#fff\" stroke-width=\"2\"/>\n<circle cx=\"258\" cy=\"322\" r=\"7\" fill=\"#8338ec\" stroke=\"#fff\" stroke-width=\"2\"/>\n  <\/g>\n  <path d=\"M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"5\"/>\n  <path d=\"M150 40 Q200 75 250 40\" fill=\"none\" stroke=\"#1b1b2f\" stroke-width=\"6\"/>\n  <text x=\"200\" y=\"215\" text-anchor=\"middle\" font-size=\"34\">🎄<\/text><text x=\"145\" y=\"160\" text-anchor=\"middle\" font-size=\"24\">⭐<\/text><text x=\"258\" y=\"285\" text-anchor=\"middle\" font-size=\"24\">🧦<\/text><path d=\"M105 330 q95 34 190 0\" fill=\"none\" stroke=\"#ff70a6\" stroke-width=\"7\"/><path d=\"M110 131 L139 106 L169 131 L199 106 L229 131 L259 106 L290 131\" stroke=\"#05efde\" stroke-width=\"9\" fill=\"none\"/><path d=\"M110 250 L139 280 L169 250 L199 280 L229 250 L259 280 L290 250\" stroke=\"#f300b6\" stroke-width=\"10\" fill=\"none\"/><path d=\"M108 145 H292 M108 235 H292\" stroke=\"#270046\" stroke-width=\"8\" stroke-dasharray=\"5 8\"/><rect x=\"118\" y=\"305\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"306\" width=\"82.72\" height=\"4\" rx=\"2\" fill=\"#ff6272\"/><rect x=\"118\" y=\"313\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"314\" width=\"85.28\" height=\"4\" rx=\"2\" fill=\"#ffc44d\"/><rect x=\"118\" y=\"321\" width=\"164\" height=\"6\" rx=\"3\" fill=\"#15152a\"/><rect x=\"120\" y=\"322\" width=\"106.72\" height=\"4\" rx=\"2\" fill=\"#44e5cc\"/>\n  <text x=\"200\" y=\"392\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"17\" fill=\"currentColor\">Merged: wearing the decision<\/text>\n<\/svg>","closing_line":"I lived three lives. I'm wearing the decision."},"tagline":"Don't decide alone. Fork yourself.","story":"On December 31st, everyone asks: what if I had chosen differently? I built an agent that lives the 'what if' before you choose."};
+let state={data:null,chosen:"later"};
+
+const routes=[
+  {key:"stay",name:"fork-yourself-stay",title:"Stay"},
+  {key:"leap",name:"fork-yourself-leap",title:"Leap"},
+  {key:"later",name:"fork-yourself",title:"Later · base"}
+];
+function stepFor(data,key){return data.fork_orchestration?.steps.find(s=>s.key===key);}
+function role(data,key){
+  const step=stepFor(data,key);
+  return step?.status==="alive" ? step.target+" · alive" : "SIMULATED · "+key;
+}
+function branches(data,waking=false){
+  $("branches").innerHTML=routes.map(r=>{
+    const step=stepFor(data,r.key);
+    const status=waking?"waking…":step?.status||"preview";
+    return '<div><b>'+r.title+'</b><span>'+r.name+'</span><small>'+esc(status)+'</small></div>';
+  }).join("");
+  $("checkpoint").textContent=data.proof?.checkpoint?
+    "Checkpoint "+data.proof.checkpoint+" · configured":"Checkpoint plan · base_self.json";
+}
+
+function listBlock(title,items){
+  return `<h4>${esc(title)}</h4><ul>${(items||[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
+}
+function renderTimelines(data){
+  $("timelines").innerHTML=data.dossiers.map(d=>`
+  <article class="card ${state.chosen===d.key?"chosen":""}" data-key="${d.key}">
+    <div class="sweater">${d.sweater_svg}</div>
+    <div><div class="role">${esc(role(data,d.key))}</div><h3>${esc(d.name)}</h3></div>
+    <ul class="diary">${d.diary.map(e=>`<li><b>${esc(e.when)}</b> — ${esc(e.entry)}</li>`).join("")}</ul>
+    <p class="letter">“${esc(d.letter)}”</p>
+    <details><summary>Full dossier — costs, risks, kill criteria, attacks</summary>
+      ${listBlock("Costs",d.costs)}${listBlock("Risks",d.risks)}
+      ${listBlock("What must be true",d.what_must_be_true)}
+      ${listBlock("Kill criteria",d.kill_criteria)}
+      ${listBlock("Attacks on the other clones",d.attacks)}
+      <p class="hint">Source: ${esc(d.source||"deterministic-template")}</p>
+    </details>
+    <button type="button" class="choose ${state.chosen===d.key?"primary":""}"
+      data-choose="${d.key}" aria-pressed="${state.chosen===d.key}">
+      ${state.chosen===d.key?"✓ Merged timeline":"Merge this timeline"}</button>
+  </article>`).join("");
+  document.querySelectorAll("[data-choose]").forEach(btn=>
+    btn.addEventListener("click",()=>{state.chosen=btn.dataset.choose;renderAll(state.data);$("mergeSection").scrollIntoView();}));
+}
+const METRICS=[["upside","Upside"],["downside","Downside"],["reversibility","Reversibility"],
+               ["regret","Regret"],["value_of_waiting","Value of waiting"]];
+function renderBars(data){
+  $("bars").innerHTML=METRICS.map(([key,label])=>`
+    <div class="metric"><h4>${label}</h4>
+    ${data.dossiers.map(d=>{const v=d.scores[key];
+      return `<div class="bar-row"><span>${esc(d.name)}</span>
+      <span class="bar" role="img" aria-label="${esc(d.name)} ${label}: ${v} of 10">
+      <i class="b-${d.key}" style="width:${v*10}%"></i></span><span>${v}</span></div>`;}).join("")}
+    </div>`).join("");
+  const dc=data.disagreement_check;
+  $("disagree").innerHTML=`<span class="${dc.ok?"ok":"bad"}">${dc.ok?"✓ Disagreement protocol passed":"✗ Weak run: clones agreed too easily"}</span>
+    <span>${dc.total_attacks} attacks · regret spread ${dc.regret_spread}. ${esc(dc.rule)}</span>`;
+}
+function renderMerge(data){
+  const chosen=data.dossiers.find(d=>d.key===state.chosen)||data.dossiers[2];
+  const lessons=data.dossiers.filter(d=>d.key!==chosen.key)
+    .map(d=>`From ${d.name}: ${d.kill_criteria[0]}`);
+  $("mergedSweater").innerHTML=data.merge.merged_sweater_svg;
+  $("mergedSweater").dataset.choice=chosen.key;
+  $("ceremony").textContent="You chose "+chosen.name+". Two lives unravel. Keep a thread from each.";
+  $("ugliness").textContent="Ugliness score · "+data.merge.ugliness+"/100 — the average of downside, regret and difficulty of undoing each choice, scaled to 100.";
+  $("lessons").innerHTML=lessons.map(l=>`<li>🧶 ${esc(l)}</li>`).join("");
+}
+function renderProof(data){
+  branches(data);
+  const execution=data.fork_orchestration;
+  $("identity").textContent=execution?
+    "Base self · "+execution.fingerprint+" · Compare this fingerprint on each responding timeline. Checkpoint labels are operator supplied.":
+    "Preview only. Run Maya’s decision to check the services and their receipts.";
+  $("proofGrid").innerHTML=routes.map(r=>{
+    const step=stepFor(data,r.key);
+    const config=data.proof?.sprites.find(s=>s.key===r.key);
+    const url=config?.url||"";
+    const link=Boolean(url)||(r.key==="later"&&data.proof?.disk);
+    return '<div class="proof-card"><span class="badge">'+esc(r.title)+'</span><h4>'+r.name+
+      '</h4><p>'+esc(step?.status||"Preview only")+'<br>'+esc(step?.at||"")+'</p>'+
+      (link?'<a target="_blank" rel="noopener" href="'+esc(url)+'/timeline">Open timeline →</a>':'')+'</div>';
+  }).join("");
+  $("boxMode").textContent=data.box?"Storage · "+data.box.mode:"Preview · no files sent. Offline runs keep dossiers LOCAL-ONLY.";
+  $("receipts").innerHTML=(data.box?.receipts||[]).map((r,i)=>{
+    const d=data.dossiers[i];
+    return '<li><b>'+esc(r.origin)+' · '+esc(d.name)+'</b><br>'+esc(r.label)+
+     '<br><span class="mono">'+esc(r.mode)+' · '+esc(r.at)+(r.cached?" · saved receipt":"")+'</span>'+
+     (r.mode==="box-connector-gateway"?'<p>Box read-back · '+esc(r.readback)+'</p>':'')+
+     (r.readback==="verified"?'<details><summary>Review the verified dossier</summary><pre>'+esc(r.markdown)+'</pre></details>':'')+'</li>';
+  }).join("");
+  $("forkMode").textContent=execution?.mode||"SIMULATED · offline preview";
+}
+function renderShare(data){
+  const selected=data.dossiers.find(d=>d.key===state.chosen);
+  const text=data.share_summary||"Fork Yourself · Maya's SIMULATED preview. No files sent. #Hackmas @flydotio";
+  $("shareBox").value=text+" My choice: "+selected.name+". Ugliness: "+data.merge.ugliness+"/100.";
+  $("copyStatus").textContent=""; $("copyNote").textContent="Nothing is posted automatically.";
+}
+function renderAll(data){
+  state.data=data;
+  renderTimelines(data);renderBars(data);renderMerge(data);
+  renderProof(data);renderShare(data);
+}
+
+/* sweater mode */
+const toggle=$("sweaterToggle");
+toggle.addEventListener("click",()=>{
+  const on=document.body.classList.toggle("sweater");
+  toggle.setAttribute("aria-pressed",String(on));
+  toggle.textContent=on?"✨ Elegant Mode":"🧶 Sweater Mode";
+});
+
+/* runway hint */
+function runway(){
+  const b=parseFloat($("budget").value)||0,burn=parseFloat($("burn").value)||0;
+  $("runwayHint").textContent=burn>0?`Runway: ${(b/burn).toFixed(1)} months total · ${Math.max(0,b/burn-3).toFixed(1)} before a 3-month reserve.`:"";
+}
+["budget","burn"].forEach(id=>$(id).addEventListener("input",runway));runway();
+
+/* run */
+async function runDecision(seeded=false,stayHere=false){
+  if($("runBtn").disabled)return;
+  $("heroRun").disabled=$("wake").disabled=true;
+  if(seeded){
+    branches(state.data,true);
+    $("wakeStatus").textContent="Checking the three timelines…";
+  }
+  const btn=$("runBtn"),status=$("runStatus");
+  btn.disabled=true;status.className="status";
+  status.textContent="Comparing timelines…";
+  const payload={
+    decision:$("decision").value.trim(),
+    persona_name:"Maya (fictional demo persona)",
+    values:$("values").value,constraints:$("constraints").value,
+    budget_usd:parseFloat($("budget").value)||0,
+    monthly_burn_usd:parseFloat($("burn").value)||0,
+    deadline:$("deadline").value||"2027-01-31",
+    assumptions:$("assumptions").value,chosen_key:state.chosen};
+  try{
+    const res=await fetch("/api/run",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(seeded?{}:payload)});
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||("HTTP "+res.status));
+    if(seeded)state.chosen="later";
+    renderAll(data);
+    status.textContent=`✓ Run complete. Forks: ${data.fork_orchestration.mode} · Box: ${data.box.mode} · `+
+      `disagreement ${data.disagreement_check.ok?"passed":"FAILED"}.`;
+    $("wakeStatus").textContent=data.fork_orchestration.mode;
+    if(!seeded||!stayHere)$("timelinesSection").scrollIntoView();
+  }catch(err){
+    branches(state.data); $("wakeStatus").textContent="Run failed. No new receipts.";
+    if(err instanceof TypeError){ /* offline / file:// fallback */
+      renderAll(SEEDED); $("wakeStatus").textContent="Offline · SIMULATED Maya preview"; $("timelinesSection").scrollIntoView();
+      status.textContent="Standalone mode: showing the seeded Maya demo offline. "+
+        "Start `python3 app.py` (or open the Sprite demo) for live runs + Box receipts.";
+    }else{
+      status.className="status error";
+      status.textContent="Run failed: "+err.message;
+    }
+  }finally{btn.disabled=$("heroRun").disabled=$("wake").disabled=false;}
+}
+$("runForm").addEventListener("submit",e=>{e.preventDefault();runDecision();});
+$("edit").onclick=()=>{$("editPanel").open=true;};
+$("heroRun").onclick=()=>runDecision(true);
+$("wake").onclick=()=>runDecision(true,true);
+$("heroProof").onclick=()=>$("proof").scrollIntoView();
+async function copySummary(){
+  try{await navigator.clipboard.writeText($("shareBox").value);
+    $("copyStatus").textContent=$("copyNote").textContent="Copied. Nothing was posted.";}
+  catch(e){$("shareBox").select();$("copyNote").textContent="Select and copy manually.";}
+}
+$("copyShare").onclick=$("copyEnding").onclick=copySummary;
+
+/* first paint: seeded story, instantly, online or off */
+renderAll(SEEDED);
+if(location.protocol!=="file:"){
+  fetch("/api/proof").then(r=>r.ok?r.json():null).then(config=>{
+    if(config?.proof && state.data===SEEDED && !$("runBtn").disabled){
+      renderProof({...SEEDED,proof:config.proof});
+      $("wakeStatus").textContent=config.proof.configured?"Three services configured · awaiting checks":"SIMULATED · local preview";
+    }
+  }).catch(()=>{$("wakeStatus").textContent="Offline preview";});
+}
+</script>
+</body>
+</html>
