@@ -37,9 +37,9 @@ def full_run(base: BaseSelf, chosen_key: str = "later", *, distributed=False, en
                   base_self_path="data/base_self.json")
     storage = f"{uploaded}/3 confirmed Box receipts" if uploaded else "LOCAL-ONLY dossiers"
     result["share_summary"] = (
-        f'Fork Yourself — "{base.decision}" Three possible lives, 90 days each. '
+        f'Fork Yourself with Novi — "{base.decision}" Three possible lives, 90 days each. '
         f'{execution["mode"]}. {storage}. '
-        "I lived three lives. I’m wearing the decision. #Hackmas @flydotio"
+        "Novi compared the risks, the regrets and the cost of waiting."
     )
     return result
 
@@ -55,7 +55,7 @@ def timeline_page(info):
     <style>body{{background:#0b0e1d;color:#f4ecd9;max-width:720px;margin:auto;padding:5%;font:18px/1.6 system-ui;overflow-wrap:anywhere}}
     a,b,h1{{color:#e8b34b}} svg{{max-width:40%;float:right}}h1,blockquote{{font-family:Georgia,serif}}
     pre{{white-space:pre-wrap;font-size:14px}}</style>
-    <img src="/assets/logo.svg" width=48 alt=Novelo><br>{esc(info['name'])} · {esc(info['at'])}
+    <img src="/assets/logo.svg" width=48 alt=Novi> <b>Novi · Fork Yourself</b><br>{esc(info['name'])} · {esc(info['at'])}
     <h1>{esc(d['name'])}</h1>{d['sweater_svg']}<b>{esc(info['base_self']['decision'])}</b>
     <p>{esc(d['source'])} · fictional scenario</p>{diary}<blockquote>{esc(d['letter'])}</blockquote>
     <p>{esc(label)}</p>
@@ -66,7 +66,7 @@ def timeline_page(info):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "ForkYourself/3.0"
+    server_version = "ForkYourself/4.0"
 
     def _send(self, code: int, body: bytes, content_type: str,
               cache: str = "no-cache") -> None:
@@ -110,7 +110,7 @@ class Handler(BaseHTTPRequestHandler):
         elif route in ("/assets/favicon.svg", "/assets/logo.svg", "/favicon.ico"):
             self._file(ROOT / "assets" / "favicon.svg", "image/svg+xml")
         elif route == "/health":
-            self._json(200, {"ok": True, "app": "fork-yourself", "version": 3})
+            self._json(200, {"ok": True, "app": "fork-yourself", "version": 4})
         elif route == "/api/demo":
             preview = run_decision(seeded_demo(), enrich=False)
             preview.update(fork_orchestration=dict(mode="SIMULATED · preview", real_mode=False,

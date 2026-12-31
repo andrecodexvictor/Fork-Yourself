@@ -67,7 +67,7 @@ def main() -> None:
     landing = root.joinpath("index.html").read_text()
     for needle in ("Fork yourself", "Sweater Mode", "December 31st",
                    "wearing the decision", "Should I quit my job",
-                   "Novelo", "assets/favicon.svg", "assets/mascot.webp",
+                   "Novi", "assets/favicon.svg", "assets/mascot.webp",
                    "prefers-reduced-motion", "Merge this timeline",
                    "What's real here", "LOCAL-ONLY"):
         check(f"landing contains {needle!r}", needle in landing)
@@ -75,7 +75,7 @@ def main() -> None:
     for asset in ("assets/mascot.webp", "assets/favicon.svg", "assets/logo.svg"):
         check(f"asset exists {asset}", root.joinpath(asset).exists())
     favicon = root.joinpath("assets/favicon.svg").read_text()
-    check("favicon is yarn-ball mark", "Novelo" in favicon and "#14666b" in favicon)
+    check("favicon is yarn-ball mark", "Novi" in favicon and "#14666b" in favicon)
     check("proof + share in full run",
           "proof" in full and "share_summary" in full
           and "fork-yourself-stay" in json.dumps(full["proof"]))
@@ -106,7 +106,7 @@ def main() -> None:
             check("GET mascot webp", r.headers.get_content_type() == "image/webp"
                   and len(r.read()) > 10000)
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/assets/favicon.svg", timeout=5) as r:
-            check("GET favicon svg", b"Novelo" in r.read())
+            check("GET favicon svg", b"Novi" in r.read())
         bad = urllib.request.Request(
             f"http://127.0.0.1:{port}/api/run",
             data=json.dumps({"decision": "", "chosen_key": "nope"}).encode(),

@@ -136,6 +136,26 @@ class Receipts(unittest.TestCase):
             self.assertTrue(worker.timeline(True)["receipt"]["cached"])
             self.assertEqual(mock.call_count, 2)
 
+    def test_maya_letters_and_reserve(self):
+        maya = seeded_demo()
+        leap = generate_dossier(maya, "leap")
+        self.assertIn("$8,800", leap.diary[2]["entry"])
+        self.assertIn("$2,200", leap.diary[2]["entry"])
+        later = generate_dossier(maya, "later")
+        self.assertIn("a customer, not my boss", later.letter)
+        maya.budget_usd = 4000
+        stopped = generate_dossier(maya, "leap")
+        self.assertIn("reserve floor", stopped.letter)
+        self.assertNotIn("invoice cleared", stopped.diary[-1]["entry"])
+
+    def test_embedded_preview_matches_the_engine(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        embedded = page.split("const SEEDED=", 1)[1].split(";\nlet state=", 1)[0]
+        preview = json.loads(embedded)
+        self.assertEqual(preview, run_decision(seeded_demo(), enrich=False))
+        self.assertIn("Novi", preview["story"])
+        self.assertEqual([len(d["diary"]) for d in preview["dossiers"]], [4, 4, 4])
+
     def test_score_and_disagreement(self):
         base = seeded_demo()
         before = run_decision(base, enrich=False)

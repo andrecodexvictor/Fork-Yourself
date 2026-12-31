@@ -86,71 +86,67 @@ def _scores(base: BaseSelf, key: str) -> dict[str, float]:
 def _template_dossier(base: BaseSelf, timeline: dict[str, str]) -> Dossier:
     key, name = timeline["key"], timeline["name"]
     runway = base.runway_months
-    reserve = round(base.monthly_burn_usd * 3)
-    remaining = base.budget_usd - 2 * base.monthly_burn_usd
+    burn = base.monthly_burn_usd
+    reserve = burn * 3
+    remaining = base.budget_usd - 2 * burn
+    cushion = base.budget_usd - reserve
     if key == "stay":
         diary = [
-            {"when": "Day 1", "entry": "I kept the salary. I also kept wondering."},
-            {"when": "Day 30", "entry": "Calm bank account, restless evenings. I started sketching the company at night and resenting the sketch for not being real."},
-            {"when": "Day 60", "entry": "A promotion conversation went nowhere. The safety I protected is real; so is the itch."},
-            {"when": "Day 90", "entry": "Nothing broke. That is the problem and the gift. I am stable, and I still do not know."},
+            {"when": "Day 1", "entry": "I saved the resignation email as a draft. I slept through the night."},
+            {"when": "Day 30", "entry": "Payday. I bought a second monitor for the company I keep meaning to start."},
+            {"when": "Day 60", "entry": "I spent another lunch break sketching a product. I still haven’t shown it to anyone."},
+            {"when": "Day 90", "entry": "I opened the draft again. The only thing I changed was the date."},
         ]
-        costs = [f"Opportunity cost: 90 days of building deferred",
-                 f"Emotional cost: regret score stays high while runway ({runway} months) sits unused"]
-        risks = ["Comfort quietly becomes the decision", "Skills and energy cool down"]
-        must = ["The current path still teaches something worth learning",
-                "Waiting produces information, not just delay"]
-        kill = ["If day 90 feels identical to day 1, this timeline dies and Leap takes over"]
-        attacks = [f"Leap: you need a paying customer. 60 days without sales leave us ${remaining:,.0f}. Can we still protect ${reserve:,.0f}?",
+        costs = ["90 days without a customer test", f"I left {runway} months of savings untouched."]
+        risks = ["A steady paycheck makes it easy to postpone the first uncomfortable call."]
+        must = ["I can learn something at work that I would miss by leaving."]
+        kill = ["If I still have zero customer conversations by day 30, book one before I give myself more time."]
+        attacks = [f"Leap: you need a buyer. With no sales for 60 days, can you protect the ${reserve:,.0f} reserve?",
                    "Later: if 10 interviews yield zero interest, why spend another 3 months waiting?"]
-        letter = ("Dear present me: I protected us. Nothing went wrong, and I need you to "
-                  "notice that 'nothing went wrong' is not the same as 'it went right'. "
-                  "Do not let my calm become your excuse forever.")
+        letter = ("I kept the salary. I also kept wondering. Today I opened that email again. "
+                  "All I changed was the date. Please don’t mistake my relief for an answer.")
     elif key == "leap":
         diary = [
-            {"when": "Day 1", "entry": "I resigned. My hands shook; then, strangely, they stopped."},
-            {"when": "Day 30", "entry": "First prototype, first honest no from a customer. Better than a year of polite maybe."},
-            {"when": "Day 60", "entry": "No revenue yet. This is the hole in the sweater. Burn is real, sleep is negotiable."},
-            {"when": "Day 90", "entry": "First paying customer. Small money, enormous signal: someone chose this."},
+            {"when": "Day 1", "entry": "I pressed send. My hands shook until the reply came in. It just said, “Can we talk?”"},
+            {"when": "Day 30", "entry": "I showed the prototype to a stranger. She said no and told me exactly why."},
+            {"when": "Day 60", "entry": f"No sales. I have ${remaining:,.0f} left. Only ${remaining-reserve:,.0f} separates me from my reserve."},
+            {"when": "Day 90", "entry": "My first invoice cleared this morning. I took a screenshot before I checked the amount."},
         ]
-        costs = [f"Burn: about ${base.monthly_burn_usd:,.0f}/month against ${base.budget_usd:,.0f} saved",
-                 f"Reserve floor: stop before savings fall below ${reserve:,.0f} (3 months)"]
-        risks = ["Revenue arrives after the reserve floor", "Isolation and decision fatigue"]
-        must = ["A customer pays by around day 60-90",
-                "A comparable job remains reachable if this fails"]
-        kill = ["If no paying customer by day 90, or savings hit the reserve floor, this timeline dies with honor"]
+        costs = [f"I spend ${burn:,.0f} a month, starting with ${base.budget_usd:,.0f}.",
+                 f"Three months of expenses means keeping ${reserve:,.0f} in reserve."]
+        risks = ["The first customer may arrive after I run out of money to experiment."]
+        must = ["A customer pays by day 90.", "I can find comparable work again if I need to."]
+        kill = [f"Pause at ${reserve:,.0f} in savings or on day 90 without a paying customer, whichever comes first."]
         attacks = ["Stay: you assume waiting teaches us something. What will 90 days teach us if we never ship?",
-                   "Later: what if the date slips after 6 months of evening work?"]
-        letter = ("Dear present me: month two will scare you. It scared me too. But I would "
-                  "rather hand you a scar and a customer than a perfect spreadsheet and a "
-                  "question you ask every December 31st.")
+                   "Later: what stops 6 months of evening work from becoming another year?"]
+        letter = ("Someone paid me today. I wish you could have heard me laugh. "
+                  "I also wish you’d been here on day 60, when I counted what was left three times.")
+        if burn and cushion == 3 * burn:
+            diary[-1]["entry"] = "My first invoice cleared just before I hit my reserve. I took a screenshot."
+        if burn and cushion < 3 * burn:
+            stop_day = max(0, round(30 * cushion / burn))
+            for row in diary:
+                day = int(row["when"].split()[1])
+                if day >= stop_day:
+                    row["entry"] = f"By day {stop_day} I had reached my reserve floor. I paused the build."
+            diary[-1]["entry"] = "I called my old team. I’d promised myself I would stop at the reserve floor."
+            letter = "I wrote down my reserve floor while I was brave. I needed it when I was tired. I kept that promise to you."
     else:
         diary = [
-            {"when": "Day 1", "entry": "I did not quit. I set a date, which is different from someday."},
-            {"when": "Day 30", "entry": "Evenings became a lab: landing page, ten customer calls, one waitlist."},
-            {"when": "Day 60", "entry": "Savings grew, evidence grew faster. Two customers said: build it and we pay."},
-            {"when": "Day 90", "entry": "Halfway to the leap, with proof. The fear is smaller because the unknowns are."},
+            {"when": "Day 1", "entry": "I kept the draft and booked a customer call. I put a decision on the calendar for six months from now."},
+            {"when": "Day 30", "entry": "I made 10 calls after work. The first three sounded like apologies."},
+            {"when": "Day 60", "entry": "Two people asked for a price. Neither has paid. Tonight I wrote a proposal instead of another survey."},
+            {"when": "Day 90", "entry": "A prospect agreed to a pilot. I’m halfway to my deadline, with a reason to keep going."},
         ]
-        costs = ["Six months of evenings", "Slower start than Leap; competitors do not wait"]
-        risks = ["Preparation becomes procrastination with better branding",
-                 "Energy split between job and company"]
-        must = ["The six months produce evidence: customers, savings, a date that holds",
-                "The leap date is fixed before motivation negotiates"]
-        kill = ["If by month 3 there is no customer evidence, re-decide instead of drifting"]
-        attacks = [f"Leap: after 90 days without revenue, we'd have ${base.budget_usd - 3 * base.monthly_burn_usd:,.0f} against a ${reserve:,.0f} reserve.",
+        costs = ["Six months of evenings", "A slower start than leaving today"]
+        risks = ["I can spend months preparing and still avoid asking for money."]
+        must = ["Evening work produces evidence that someone will pay.", "I keep the six-month decision date."]
+        kill = ["If I have no customer evidence by day 90, reconsider the idea before I quit."]
+        attacks = [f"Leap: after 90 days without revenue, could we still cover ${reserve:,.0f} in reserves?",
                    "Stay: by day 90, what evidence will you have beyond another 3 paychecks?"]
-        letter = ("Dear present me: I bought information with time, and time was the cheapest "
-                  "currency we had. Just promise me the date stays a date.")
-    if key == "leap":
-        diary[2]["entry"] = (f"No revenue yet. After two months I have ${remaining:,.0f} left. "
-                             f"My reserve is ${reserve:,.0f}. This is the hole in the sweater.")
-        if remaining <= reserve:
-            diary[3]["entry"] = "I hit my reserve floor. I paused the build and called my old team."
-            letter = "Dear present me: I wrote a stop rule while I was brave. I needed it when I was tired."
-    elif key == "stay":
-        diary[0]["entry"] += f" I circled {base.deadline} on my calendar."
-    else:
-        diary[2]["entry"] = "I called 10 people after work. Two asked for a price. Neither has paid."
+        letter = ("I sent an email tonight. It went to a customer, not my boss. "
+                  "Two people asked for a price. Tomorrow I’ll ask one of them to pay.")
+    must.append(f"I’ll revisit the decision on {base.deadline}.")
     if base.values:
         costs.append(f"I weighed {base.values[0]} against {base.values[-1]}." if len(base.values)>1
                      else f"I kept asking what {base.values[0]} would cost.")
@@ -235,7 +231,7 @@ def decision_map(dossiers: list[Dossier]) -> dict[str, Any]:
 def merge_ritual(dossiers: list[Dossier], chosen_key: str = "later") -> dict[str, Any]:
     chosen = next(d for d in dossiers if d.key == chosen_key)
     lessons = [
-        f"From {d.name}: {d.kill_criteria[0]}" for d in dossiers if d.key != chosen_key
+        f"From {d.name} — {d.kill_criteria[0]}" for d in dossiers if d.key != chosen_key
     ]
     metrics = {key: round(sum(d.scores[key] for d in dossiers) / len(dossiers), 2)
                for key in ("downside", "regret", "reversibility")}
@@ -272,8 +268,5 @@ def run_decision(base: BaseSelf, chosen_key: str = "later", *,
         "decision_map": decision_map(dossiers),
         "merge": merge_ritual(dossiers, chosen_key),
         "tagline": "Don't decide alone. Fork yourself.",
-        "story": (
-            "On December 31st, everyone asks: what if I had chosen differently? "
-            "I built an agent that lives the 'what if' before you choose."
-        ),
+        "story": "Maya has a resignation email in Drafts. Novi follows three possible futures before she hits send.",
     }

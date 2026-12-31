@@ -1,12 +1,18 @@
-# Fork Yourself · Three Sweaters, One Decision
+# Fork Yourself · Three lives, one decision
 
 **Don't decide alone. Fork yourself.**
 
-On December 31st, Maya asks, “Should I quit my job to start a company?” One checkpointed self branches into three possible lives. Each writes a 90-day diary, challenges the other two and sends a letter back. Maya keeps one path, two lessons and a spectacularly ugly sweater.
+On December 31st, Maya has a resignation email sitting in Drafts. Should she quit her job to start a company? Before she hits send, **Novi**, her decision agent, follows three possible futures for 90 days.
+
+One Maya keeps her paycheck. Another lands a customer just as her savings hit the reserve. A third writes back, “I sent an email tonight. It went to a customer, not my boss.”
+
+Read the letters. Challenge the assumptions. Choose one life and carry two lessons into it. Novi knits the trade-offs into a sweater you can wear.
+
+<img src="assets/mascot.webp" width="240" alt="Novi, a decision agent woven from three threads">
 
 [Hosted demo](https://fork-yourself-car3b.sprites.app) · [One-minute judge guide](JUDGE.md) · [Run the source](#run-the-source)
 
-This source is version 3. Check the hosted [health response](https://fork-yourself-car3b.sprites.app/health) before comparing it with this build. A v2 deployment does not include the per-worker endpoints below.
+This source is version 4. Check the hosted [health response](https://fork-yourself-car3b.sprites.app/health) before comparing it with this build. The per-worker endpoints require v3 or later. The Novi interface requires v4.
 
 ## Follow the evidence
 
@@ -14,7 +20,7 @@ This source is version 3. Check the hosted [health response](https://fork-yourse
 | --- | --- | --- |
 | Stay | fork-yourself-stay | Time bought by keeping the job |
 | Leap | fork-yourself-leap | Month-two cash and the three-month reserve |
-| Leap in 6 months | fork-yourself (base) | Evidence from paying customers |
+| Leap in 6 months | fork-yourself (base) | Evidence of willingness to pay |
 
 In the distributed demo, **Wake the clones** requests a dossier from each existing service. Each reads its own fictional checkpoint file and generates its own timeline. Open **See proof** to compare service names, timestamps, fingerprints and individual Box receipts. An equal fingerprint establishes equal normalized inputs. The checkpoint label comes from the operator. It does not independently establish Fly ancestry.
 
@@ -48,7 +54,7 @@ Use three already provisioned persistent Sprites with matching checkpoint files 
 
 This is one career decision with editable fictional assumptions. Edits simulate on the base and never go to the worker services or Box. The last simulation is saved locally under data/. The runway changes the risk scores, day-60 cash and reserve outcome. The map is a heuristic, not a prediction. Each timeline must challenge both others with numbers, state its premises and give a stop rule. Regret must differ by at least two points.
 
-The three cuff bars encode downside, regret and reversibility on a 0–10 scale. The merged ugliness score is ten times the mean of downside, regret and 10 minus reversibility across all three lives. Sweater Mode turns the volume up without changing the numbers. Novelo is the original yarn mascot.
+The three hem bars encode downside, regret and reversibility on a 0–10 scale. The merged ugliness score is ten times the mean of downside, regret and 10 minus reversibility across all three lives. Sweater Mode turns the volume up without changing the numbers. Novi is both the agent and its original yarn character.
 
 Diaries default to deterministic templates. An optional OpenAI-compatible endpoint for private CLI experiments receives the decision and diary when the model variables are exported. Leave these unset on public services. HTTP requests and distributed workers use no model credentials. The source label distinguishes model edits and fallback.
 

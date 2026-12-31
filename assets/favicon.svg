@@ -1,21 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Novelo, the Fork Yourself yarn-ball mark">
-  <rect width="64" height="64" rx="14" fill="#0b0e1d"/>
-  <!-- knitting needles -->
-  <line x1="18" y1="6" x2="34" y2="30" stroke="#e8b34b" stroke-width="3" stroke-linecap="round"/>
-  <line x1="46" y1="6" x2="30" y2="30" stroke="#e8b34b" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="18" cy="6" r="3.4" fill="#c75b39"/>
-  <circle cx="46" cy="6" r="3.4" fill="#c75b39"/>
-  <!-- yarn ball body: teal/rust wound strands, original Novelo mark -->
-  <circle cx="32" cy="38" r="19" fill="#14666b"/>
-  <path d="M14 32 Q32 22 50 32" fill="none" stroke="#1d8a8f" stroke-width="4"/>
-  <path d="M13.5 40 Q32 30 50.5 40" fill="none" stroke="#c75b39" stroke-width="4"/>
-  <path d="M16 48 Q32 39 48 48" fill="none" stroke="#e8b34b" stroke-width="3.4"/>
-  <path d="M22 21 Q28 38 22 55" fill="none" stroke="#0e4a4e" stroke-width="3.4"/>
-  <path d="M42 21 Q36 38 42 55" fill="none" stroke="#0e4a4e" stroke-width="3.4"/>
-  <!-- mismatched button eyes + stitched mouth -->
-  <circle cx="26" cy="36" r="2.6" fill="#f2ead8"/>
-  <circle cx="38" cy="36" r="2.1" fill="#17130a"/>
-  <path d="M27 44 l3 3 l3-3 l3 3" fill="none" stroke="#f2ead8" stroke-width="2" stroke-linecap="round"/>
-  <!-- forked thread -->
-  <path d="M32 57 q-8 4-14 1 M32 57 q8 4 14 1" fill="none" stroke="#e8b34b" stroke-width="2.4" stroke-linecap="round"/>
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Novi">
+  <path d="M17 4l13 26M54 9L36 33" stroke="#f5b865" stroke-width="3"/>
+  <circle cx="17" cy="5" r="3.5" fill="#ffd380"/><circle cx="54" cy="9" r="3.5" fill="#ffd380"/>
+  <circle cx="32" cy="36" r="24" fill="#092532" stroke="#49c5c1" stroke-width="2.6"/>
+  <path d="M10 29Q31 5 53 28M10 42Q24 60 51 50M21 57Q41 52 51 26" stroke="#14666b" stroke-width="3"/>
+  <path d="M12 24Q27 23 39 15M33 58Q40 48 53 44" stroke="#71d8cd" stroke-width="2"/>
+  <circle cx="23" cy="32" r="9" fill="#f1b05a"/><circle cx="42.5" cy="36" r="6.5" fill="#6fddd8"/>
+  <path stroke="#0d222f" stroke-width="3" stroke-linecap="round" d="M20 30h.1M25 30h.1M20 34h.1M25 34h.1M41 35h.1M44 37h.1"/>
+  <path d="M24 45l3 3 3-2 3 3 4-3" stroke="#ffcf7e" stroke-linecap="round" stroke-width="2.3"/>
 </svg>

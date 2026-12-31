@@ -1,127 +1,59 @@
-"""Sweater SVG generator.
-
-Each timeline knits a sweater whose pattern encodes the decision:
-- Stay: beige, symmetric stripes, one loose thread of regret.
-- Leap: chaotic zigzags, a revenue line climbing, a hole at month two.
-- Leap in 6 months: half beige, half chaos, stitched down the middle.
-- Merged: all three patterns fighting in one gloriously hideous sweater.
-"""
+"""A knitted record of each timeline. No external fonts or images required."""
 from __future__ import annotations
 
 import html
 import random
 
 PALETTES = {
-    "stay": ["#d8c7a3", "#b8a67e", "#efe6d0", "#8f7f5c"],
-    "leap": ["#e63946", "#ffb703", "#118ab2", "#06d6a0", "#8338ec"],
-    "later": ["#d8c7a3", "#e63946", "#118ab2", "#efe6d0", "#ffb703"],
-    "merged": ["#e63946", "#06d6a0", "#ffb703", "#8338ec", "#118ab2", "#ff70a6"],
+    "stay": ("#27585f", "#74d8c9", "#e5f8e6"),
+    "leap": ("#643f76", "#cca1ff", "#fbd4dc"),
+    "later": ("#784524", "#f3ad5b", "#ffebbe"),
+    "merged": ("#582e81", "#36e0c6", "#ffd083", "#ed76bb", "#9b8aff"),
 }
-
-SWEATER_PATH = (
-    "M150 40 L110 55 L55 130 L95 155 L105 135 L105 330 L295 330 L295 135 "
-    "L305 155 L345 130 L290 55 L250 40 Q200 75 150 40 Z"
-)
-
-
-def _bands(kind: str, rng: random.Random) -> str:
-    colors = PALETTES[kind]
-    parts: list[str] = []
-    y = 95
-    row = 0
-    while y < 330:
-        h = rng.choice([14, 18, 22, 26]) if kind != "stay" else 18
-        color = colors[row % len(colors)]
-        if kind == "stay":
-            parts.append(f'<rect x="100" y="{y}" width="200" height="{h}" fill="{color}"/>')
-        elif kind == "leap":
-            pts = []
-            x = 100
-            while x <= 300:
-                pts.append(f"{x},{y + (0 if (x // 25) % 2 == 0 else h)}")
-                x += 25
-            parts.append(
-                f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" '
-                f'stroke-width="{max(6, h - 6)}"/>'
-            )
-        elif kind == "later":
-            parts.append(f'<rect x="100" y="{y}" width="100" height="{h}" fill="{colors[row % 2]}"/>')
-            parts.append(
-                f'<rect x="200" y="{y}" width="100" height="{h}" '
-                f'fill="{colors[1 + (row % (len(colors) - 1))]}"/>'
-            )
-        else:  # merged: everything fights
-            parts.append(f'<rect x="100" y="{y}" width="200" height="{h}" fill="{color}"/>')
-            for cx in range(120, 300, 36):
-                parts.append(
-                    f'<circle cx="{cx + rng.randint(-6, 6)}" cy="{y + h // 2}" r="7" '
-                    f'fill="{rng.choice(colors)}" stroke="#fff" stroke-width="2"/>'
-                )
-        y += h + (2 if kind == "stay" else 4)
-        row += 1
-    return "\n".join(parts)
+OUTLINE = ("M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 "
+           "L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 "
+           "L16 286 L68 109 Q73 86 89 77 Z")
 
 
 def sweater_svg(kind: str, label: str, seed: int = 7, scores=None) -> str:
-    """Return a standalone SVG string for one timeline (or 'merged')."""
-    if kind not in PALETTES:
-        raise ValueError(f"unknown sweater kind: {kind}")
+    colors = PALETTES[kind]
     scores = scores or {"downside": 5, "regret": 5, "reversibility": 5}
     risk, regret, undo = (scores[k] for k in ("downside", "regret", "reversibility"))
-    seed += round(risk * 100 + regret * 10 + undo)
-    rng = random.Random(seed + list(PALETTES).index(kind))
-    safe_label = html.escape(label)
-    extras = ""
-    if kind == "stay":
-        # The loose thread of regret.
-        extras = (
-            '<path d="M292 318 q26 18 12 34 q-12 14 4 24" fill="none" '
-            'stroke="#8f7f5c" stroke-width="3" stroke-dasharray="5 4"/>'
-            '<circle cx="308" cy="378" r="4" fill="#8f7f5c"/>'
-        )
-    elif kind == "leap":
-        # Revenue line climbing + the month-two hole.
-        extras = (
-            '<polyline points="120,300 165,285 205,240 245,205 285,150" fill="none" '
-            'stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>'
-            '<ellipse cx="238" cy="262" rx="17" ry="11" fill="#1b1b2f"/>'
-            '<text x="238" y="292" text-anchor="middle" font-size="11" fill="#fff">month 2</text>'
-        )
-    elif kind == "later":
-        extras = (
-            '<line x1="200" y1="80" x2="200" y2="330" stroke="#1b1b2f" '
-            'stroke-width="4" stroke-dasharray="8 6"/>'
-        )
-    else:
-        extras = (
-            '<text x="200" y="215" text-anchor="middle" font-size="34">🎄</text>'
-            '<text x="145" y="160" text-anchor="middle" font-size="24">⭐</text>'
-            '<text x="258" y="285" text-anchor="middle" font-size="24">🧦</text>'
-            '<path d="M105 330 q95 34 190 0" fill="none" stroke="#ff70a6" stroke-width="7"/>'
-        )
-    if kind == "merged":
-        extras += ('<path d="M110 131 L139 106 L169 131 L199 106 L229 131 L259 106 L290 131" '
-                   'stroke="#05efde" stroke-width="9" fill="none"/>'
-                   '<path d="M110 250 L139 280 L169 250 L199 280 L229 250 L259 280 L290 250" '
-                   'stroke="#f300b6" stroke-width="10" fill="none"/>'
-                   '<path d="M108 145 H292 M108 235 H292" stroke="#270046" stroke-width="8" '
-                   'stroke-dasharray="5 8"/>')
-    # The three cuff marks encode the scores on the same 0–10 scale as the map.
-    marks = "".join(
-        f'<rect x="118" y="{y}" width="164" height="6" rx="3" fill="#15152a"/>'
-        f'<rect x="120" y="{y+1}" width="{16*v}" height="4" rx="2" fill="{color}"/>'
-        for y, v, color in [(305, risk, "#ff6272"), (313, regret, "#ffc44d"), (321, undo, "#44e5cc")])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="{safe_label} sweater">
-  <defs><clipPath id="clip-{kind}"><path d="{SWEATER_PATH}"/></clipPath></defs>
-  <path d="{SWEATER_PATH}" fill="#f4ead5" stroke="#1b1b2f" stroke-width="5"/>
-  <g clip-path="url(#clip-{kind})">
-    {_bands(kind, rng)}
-  </g>
-  <path d="{SWEATER_PATH}" fill="none" stroke="#1b1b2f" stroke-width="5"/>
-  <path d="M150 40 Q200 75 250 40" fill="none" stroke="#1b1b2f" stroke-width="6"/>
-  {extras}{marks}
-  <text x="200" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="currentColor">{safe_label}</text>
-</svg>'''
+    rng = random.Random(seed + round(risk * 100 + regret * 10 + undo))
+    ident = "knit-" + kind
+    parts = []
+    for i in range(10):
+        y = 92 + 21 * i
+        color = colors[1 + i % (len(colors) - 1)]
+        if kind in ("stay", "later"):
+            parts.append(f'<rect x="0" y="{y}" width="{400 if kind == "stay" else 200}" height="{6 if i % 2 else 12}" fill="{color}"/>')
+        if kind != "stay":
+            points = " ".join(f"{x},{y + (x//20 % 2)*int(7+risk)}"
+                              for x in range(200 if kind == "later" else 0, 401, 20))
+            parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="{rng.randint(6,12)}" points="{points}"/>')
+        if kind == "merged" and i % 2:
+            for x in range(38, 390, 36):
+                parts.append(f'<circle cx="{x}" cy="{y+1}" r="6" fill="{rng.choice(colors)}" stroke="#fff"/>')
+    accents = {
+        "stay": '<path d="M287 346q24 16 4 27t30 12" fill="none" stroke="#88dfc9" stroke-width="4"/>',
+        "leap": '<path d="M120 253l47-35 28 13 69-87 24-3" fill="none" stroke="white" stroke-width="5"/><ellipse cx="229" cy="241" rx="18" ry="14" fill="#100e24" stroke="#f9c8ef" stroke-dasharray="4 3" stroke-width="3"/>',
+        "later": '<path d="M200 93v199" stroke="#382e33" stroke-width="6" stroke-dasharray="7 5"/>',
+        "merged": '<circle cx="200" cy="191" r="53" fill="#131337" stroke="#ffe197" stroke-dasharray="5 3" stroke-width="6"/><path d="M170 165q0 28 30 28t30-28m-30 62v-62" fill="none" stroke="#fff1c8" stroke-width="5"/><circle cx="170" cy="165" r="10" fill="#36e0c6"/><circle cx="200" cy="165" r="10" fill="#ed76bb"/><circle cx="230" cy="165" r="10" fill="#ffd083"/>'
+    }
+    bars = "".join(f'<rect x="125" y="{y}" width="150" height="6" rx="3" fill="#1a2034"/><rect x="125" y="{y}" width="{15*v}" height="6" rx="3" fill="{c}"/>'
+                   for y, v, c in [(300, risk, "#ef99c5"), (310, regret, "#ffc46d"), (320, undo, "#59dbc6")])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="{html.escape(label)} sweater">
+      <defs><clipPath id="{ident}"><path d="{OUTLINE}"/></clipPath>
+      <pattern id="{ident}-rib" width="7" height="9" patternUnits="userSpaceOnUse">
+        <path d="M0 1l3.5 6L7 1" stroke="#fff" stroke-opacity=".22" fill="none" stroke-width="1.7"/>
+      </pattern></defs>
+      <path d="{OUTLINE}" fill="{colors[0]}" stroke="{colors[1]}" stroke-width="3"/>
+      <g clip-path="url(#{ident})">{"".join(parts)}
+        <path d="M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0" stroke="{colors[1]}" stroke-width="9" fill="none"/>
+        <path d="{OUTLINE}" fill="url(#{ident}-rib)"/>
+      </g>
+      <path d="M147 49q53 71 106 0" stroke="{colors[1]}" stroke-width="15" fill="#15172a"/>
+      {accents[kind]}{bars}</svg>'''
 
 
 def merged_sweater_svg(seed: int = 7, scores=None) -> str:
