@@ -14,6 +14,7 @@ from urllib.parse import urlparse
 from fork_yourself.base_self import BaseSelf, seeded_demo
 from fork_yourself.dossiers import TIMELINES, run_decision
 from fork_yourself.orchestrator import ForkOrchestrator
+from fork_yourself.novi import plan, turn
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -33,11 +34,11 @@ def full_run(base: BaseSelf, chosen_key: str = "later", *, distributed=False, en
     dossiers, box, execution = coordinator.collect(base, distributed=distributed, enrich=enrich)
     result = run_decision(base, chosen_key, dossiers=dossiers)
     uploaded = sum(r["mode"] == "box-connector-gateway" for r in box["receipts"])
-    result.update(box=box, fork_orchestration=execution, proof=coordinator.proof(),
+    result.update(novi=plan(base), box=box, fork_orchestration=execution, proof=coordinator.proof(),
                   base_self_path="data/base_self.json")
     storage = f"{uploaded}/3 confirmed Box receipts" if uploaded else "LOCAL-ONLY dossiers"
     result["share_summary"] = (
-        f'Fork Yourself with Novi — "{base.decision}" Three possible lives, 90 days each. '
+        f'Fork Yourself with Novi · "{base.decision}" Three possible lives, 90 days each. '
         f'{execution["mode"]}. {storage}. '
         "Novi compared the risks, the regrets and the cost of waiting."
     )
@@ -55,7 +56,8 @@ def timeline_page(info):
     <style>body{{background:#0b0e1d;color:#f4ecd9;max-width:720px;margin:auto;padding:5%;font:18px/1.6 system-ui;overflow-wrap:anywhere}}
     a,b,h1{{color:#e8b34b}} svg{{max-width:40%;float:right}}h1,blockquote{{font-family:Georgia,serif}}
     pre{{white-space:pre-wrap;font-size:14px}}</style>
-    <img src="/assets/logo.svg" width=48 alt=Novi> <b>Novi · Fork Yourself</b><br>{esc(info['name'])} · {esc(info['at'])}
+    <div style="height:245px;background:url(/assets/lives.webp) {dict(stay=0,leap=50,later=100)[d['key']]}% 42%/300% auto;border-radius:18px;margin-bottom:22px"></div>
+    <b>Novi · Fork Yourself</b><br>{esc(info['name'])} · {esc(info['at'])}
     <h1>{esc(d['name'])}</h1>{d['sweater_svg']}<b>{esc(info['base_self']['decision'])}</b>
     <p>{esc(d['source'])} · fictional scenario</p>{diary}<blockquote>{esc(d['letter'])}</blockquote>
     <p>{esc(label)}</p>
@@ -66,7 +68,7 @@ def timeline_page(info):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "ForkYourself/4.0"
+    server_version = "ForkYourself/6.0"
 
     def _send(self, code: int, body: bytes, content_type: str,
               cache: str = "no-cache") -> None:
@@ -105,12 +107,14 @@ class Handler(BaseHTTPRequestHandler):
         elif route in ("/", "/index.html", "/landing.html"):
             self._file(ROOT / "index.html", "text/html; charset=utf-8",
                        cache="no-cache")
-        elif route == "/assets/mascot.webp":
-            self._file(ROOT / "assets" / "mascot.webp", "image/webp")
+        elif route in ("/assets/mascot.webp", "/assets/lives.webp", "/assets/crossroads.webp"):
+            self._file(ROOT / route[1:], "image/webp", cache="no-cache")
+        elif route == "/assets/dm.woff":
+            self._file(ROOT / "assets/dm.woff", "font/woff")
         elif route in ("/assets/favicon.svg", "/assets/logo.svg", "/favicon.ico"):
             self._file(ROOT / "assets" / "favicon.svg", "image/svg+xml")
         elif route == "/health":
-            self._json(200, {"ok": True, "app": "fork-yourself", "version": 4})
+            self._json(200, {"ok": True, "app": "fork-yourself", "version": 6})
         elif route == "/api/demo":
             preview = run_decision(seeded_demo(), enrich=False)
             preview.update(fork_orchestration=dict(mode="SIMULATED · preview", real_mode=False,
@@ -130,8 +134,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         route = urlparse(self.path).path
-        if route not in ("/api/run", "/api/timeline") or (
-                route == "/api/run" and os.getenv("FY_ROLE") in ("stay", "leap")):
+        if route not in ("/api/run", "/api/timeline", "/api/novi") or (
+                route in ("/api/run", "/api/novi") and os.getenv("FY_ROLE") in ("stay", "leap")):
             self._json(404, {"error": "not found", "route": route})
             return
         try:
@@ -147,6 +151,17 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(raw or b"{}")
             if not isinstance(payload, dict):
                 raise ValueError("JSON body must be an object")
+            if route == "/api/novi":
+                response = turn(payload)
+                if response["changed"] or response["action"] == "delay":
+                    base = BaseSelf.from_dict(response["base_self"])
+                    if response["delayed"]:
+                        base.assumptions = ["No sales for 90 days"] + [
+                            a for a in base.assumptions if "revenue" not in a.lower()
+                            and a != "No sales for 90 days"][:11]
+                    response["run"] = full_run(base, enrich=False)
+                self._json(200, response)
+                return
             if route == "/api/timeline":
                 if payload:
                     raise ValueError("Workers only accept the checkpointed scenario")

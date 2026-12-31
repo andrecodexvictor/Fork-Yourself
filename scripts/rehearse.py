@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--role", choices=["stay", "leap", "later"], default="later")
     args = parser.parse_args()
     for name in list(os.environ):
-        if name.startswith(("FY_", "FORK_YOURSELF_", "BOX_")):
+        if name.startswith(("NOVI_", "FY_", "FORK_YOURSELF_", "BOX_")):
             os.environ.pop(name)
     directory = ROOT / "data" / "rehearsal" / args.role
     source = directory / "checkpoint.json"

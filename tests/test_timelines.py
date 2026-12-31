@@ -53,6 +53,18 @@ class Timelines(unittest.TestCase):
             self.urls[role] = "http://127.0.0.1:" + str(int(proc.stdout.readline()))
         self.base = self.urls["later"]
 
+    def test_scenario_updates_do_not_reach_box_or_forks(self):
+        delayed = request(self.base + "/api/novi", {"message": "No sales for 90 days"})
+        leap, later = delayed["run"]["dossiers"][1:]
+        self.assertIn("Nobody has paid", leap["diary"][-1]["entry"])
+        self.assertNotIn("Someone paid", leap["letter"])
+        self.assertIn("no buyers", later["diary"][-1]["entry"])
+        result = request(self.base + "/api/novi", {"message": "$8k saved", "goal": "growth"})
+        self.assertEqual(result["pick"], "later")
+        self.assertIn("day 19", result["run"]["dossiers"][1]["diary"][1]["entry"])
+        for url in self.urls.values():
+            self.assertIsNone(request(url + "/api/timeline")["receipt"])
+
     def test_three_disks_and_origins(self):
         for role, url in self.urls.items():
             self.assertIsNone(request(url + "/api/timeline")["receipt"])

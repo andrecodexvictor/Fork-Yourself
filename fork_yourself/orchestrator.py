@@ -71,7 +71,10 @@ class ForkOrchestrator:
         self.disk = os.getenv("FY_BASE_SELF")
         self.urls = {k: os.getenv(f"FY_{k.upper()}_URL", "").rstrip("/") for k in ("stay", "leap")}
         self.checkpoint = os.getenv("FY_CHECKPOINT", "")
-        self.configured = bool(self.disk and all(self.urls.values()) and self.key == "later")
+        self.saved = os.getenv("FY_CAPTURE_DIR", "")
+        if self.saved and any(self.urls.values()):
+            raise ValueError("Choose saved captures or live URLs")
+        self.configured = bool(self.disk and (self.saved or all(self.urls.values())) and self.key == "later")
         if self.disk and Path(self.disk).resolve() == (directory / "base_self.json").resolve():
             raise ValueError("Separate the checkpoint from the editable scenario")
         for key, url in self.urls.items():
@@ -84,7 +87,7 @@ class ForkOrchestrator:
         return {"sprites": [{"key": k, "name": name, "kind": "base" if k == "later" else "fork",
                              "url": self.urls.get(k, "")} for k, name in NAMES.items()],
                 "checkpoint": self.checkpoint, "configured": self.configured,
-                "role": self.key, "disk": bool(self.disk)}
+                "captures": bool(self.saved), "role": self.key, "disk": bool(self.disk)}
 
     def timeline(self, upload=False):
         """No client-supplied data enters the worker or identifies a Box file."""
@@ -105,6 +108,12 @@ class ForkOrchestrator:
     def _worker(self, key):
         if key == "later":
             return self.timeline(upload=True)
+        if self.saved:
+            record = json.loads((Path(self.saved) / f"{key}.json").read_text())
+            if not isinstance(record, dict) or not isinstance(record.get("receipt"), dict):
+                raise ValueError("Bad capture")
+            record["receipt"]["cached"] = True
+            return record
         req = urllib.request.Request(self.urls[key] + "/api/timeline", data=b"{}",
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=24) as response:
@@ -142,7 +151,9 @@ class ForkOrchestrator:
                         raise ValueError("Different self or worker")
                     # Never embed HTML returned by another service.
                     dossier.sweater_svg = sweater_svg(key, t["name"], scores=dossier.scores)
-                    step.update(status="alive", mode="service", at=result["at"],
+                    captured = bool(self.saved and key != "later")
+                    step.update(status="saved run" if captured else "alive",
+                                mode="capture" if captured else "service", at=result["at"],
                                 url=self.urls.get(key, ""), fingerprint=digest)
                     return dossier, receipt, step
                 except (OSError, ValueError, TypeError, KeyError):
@@ -155,11 +166,15 @@ class ForkOrchestrator:
         with ThreadPoolExecutor(max_workers=3) as pool:
             dossiers, receipts, steps = zip(*pool.map(one, TIMELINES))
         live = sum(s["status"] == "alive" for s in steps)
+        saved = sum(s["mode"] == "capture" for s in steps)
         real = live == 3 and all(url.startswith("https://") for url in self.urls.values())
         mode = ("3 Sprite services · same base self" if real else
                 "SIMULATED · 3 local services" if live == 3 else
                 f"PARTIAL · {live}/3 services · remaining timelines SIMULATED" if live else
                 "SIMULATED · local timelines")
+        if self.saved and use_workers:
+            mode = ("2 saved fork runs · Later live" if saved == 2 and live == 1 else
+                    f"PARTIAL · {saved} saved · {live} live · remaining timelines SIMULATED")
         modes = {r["mode"] for r in receipts}
         box = dict(mode=modes.pop() if len(modes) == 1 else "mixed", receipts=receipts)
         return list(dossiers), box, dict(mode=mode, real_mode=real, steps=steps, fingerprint=digest)

@@ -3,280 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fork Yourself — Three lives. One decision.</title>
+<title>Fork Yourself · Three lives. One decision.</title>
 <meta name="description" content="Meet Novi. Explore a decision through three possible 90-day futures. Read their letters, compare the risks and choose your path.">
 <meta name="theme-color" content="#090d19">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
+@font-face{font-family:DM;src:url(assets/dm.woff) format("woff");font-weight:100 1000;font-display:swap}
 :root{
- color-scheme:dark;--night:#090d19;--panel:#11192a;--ink:#faf5ec;--muted:#afbbd0;--gold:#ffc982;
- --line:#ffffff20;--stay:#78dfcf;--leap:#c7acff;--later:#ffc67e;
- --serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --night:#020a22;--panel:#101e38;--ink:#fff8ec;--muted:#b7c4d8;--gold:#ffd18a;
+  --stay:#81ebd6;--leap:#ccafff;--later:#ffd18a;--line:#c0d5ff33;
+  --title:clamp(34px,3.1vw,50px);--body:clamp(16px,1.27vw,19px);--small:14px;
+  --font:DM,system-ui,sans-serif;--story:Georgia,serif;
+  color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:32px
 }
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:radial-gradient(ellipse 800px 600px at 75% 340px,#10344760,transparent),var(--night);font:16px/1.55 system-ui,sans-serif}
-html{background:#090d19;scroll-behavior:smooth;scroll-padding-top:25px}
-.wrap{overflow-x:clip;max-width:1248px;margin:auto;padding:0 42px;position:relative}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+body{margin:0;background:var(--night);color:var(--ink);font:var(--body)/1.53 var(--font);font-variant-numeric:tabular-nums}
 a{color:inherit;text-underline-offset:4px}
-header,.brand,nav,.actions,.section-top,.row,.tools,.run-row,.day-switch{display:flex;align-items:center;gap:16px}
-header{height:86px;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font: bold 25px var(--serif);letter-spacing:-1px;gap:10px;text-decoration:none}
-.brand img{width:44px}
-nav{gap:32px;font-size:14px;color:var(--muted)}
-nav a{text-decoration:none}
-nav a:hover,summary:hover{color:var(--gold)}
-button,summary{font:inherit;cursor:pointer}
-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:inherit;background:#ffffff04;border:1px solid #ffffff32;border-radius:12px;font-size:14px;font-weight:560;padding:12px 18px;transition:background .2s,transform .2s}
-button svg{width:18px;height:18px}
-button:hover{transform:translateY(-2px);background:#ffffff10}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,p,ul,blockquote,figure{margin:0}
+p,li{max-width:65ch}
+h1,h2,h3{letter-spacing:-.045em;text-wrap:balance}
+h1,h2{line-height:1.05;font-weight:550}
+h2{font-size:var(--title);margin-bottom:18px}
+h3{font-size:var(--body);letter-spacing:-.02em;font-weight:720}
+button,input,textarea{font:inherit}
+button,summary{cursor:pointer}
+button{display:inline-flex;justify-content:center;align-items:center;gap:10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;padding:12px 21px;font-weight:600;font-size:var(--small);transition:background .18s ease-out,transform .18s ease-out}
+button:hover{background:#ffffff12;transform:translateY(-2px)}
 button:disabled{opacity:.6;cursor:progress}
-button.primary{background:var(--gold);color:#21150b;border:1px solid transparent;font-weight:660}
-button.primary:hover{background:#ffdda8}
-#sweaterToggle{border-radius:30px;font-size:13px;padding:9px 15px}
-#sweaterToggle svg{color:var(--gold)}
-.switch{width:27px;padding:3px;border-radius:16px;background:#394154;display:inline-flex}
-.switch:before{content:"";width:10px;height:10px;background:#f9f5ed;border-radius:50%}
-[aria-pressed=true] .switch{background:#0a7b70;justify-content:flex-end}
-h1,h2,h3,p,figure,blockquote{margin:0}
-h1,h2,h3,.letter,.closing{font-family:var(--serif);font-weight:400;line-height:1.1}
-h1{font-size:clamp(54px,5.9vw,82px);letter-spacing:-.051em;margin:18px 0 24px;line-height:1.04}
-h1 em{color:var(--gold);font-weight:400}
-h2{font-size:clamp(34px,3.6vw,52px);letter-spacing:-.04em}
-h3{font-size:29px;letter-spacing:-.02em}
-.eyebrow,.kicker,.mono,.status,.role,.hint,.badge,.stitch-label{font:12px/1.5 var(--mono)}
-.eyebrow,.kicker,.stitch-label{letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.eyebrow{display:flex;align-items:center;gap:10px}
-.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
-.hero{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;position:relative;min-height:545px;padding:40px 0}
-.hero-content{position:relative;z-index:1}
-.story{font:clamp(20px,1.9vw,26px)/1.34 var(--serif);max-width:480px;color:#eae9ee}
-.lede,.note,.status,.hint,.role,footer,.mono,.proof-card p,.receipts,.diary{color:var(--muted)}
-.lede{max-width:670px;margin-top:12px}
-.hero .lede{max-width:460px;font-size:17px}
-.actions{margin:28px 0 17px;flex-wrap:wrap;gap:12px}
-.actions button{font-size:15px;padding:15px 20px}
-#heroRun{gap:20px}
-#heroRun span{font-size:21px;line-height:1}
-.status{min-height:18px;overflow-wrap:anywhere}
-.stage{position:relative;display:grid;place-items:center;aspect-ratio:1.1;mix-blend-mode:screen}
-.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#14616b47,transparent 65%)}
-.stage img{width:82%;position:relative;mix-blend-mode:screen;animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.orbits{position:absolute;inset:-5%;width:110%;height:110%;opacity:.8;overflow:visible}
-.orbit{fill:none;stroke-width:1;stroke:#81bebd40}
-.orbit.pulse{stroke:var(--gold);stroke-dasharray:3 190;animation:orbit 26s linear infinite}
-@keyframes orbit{to{stroke-dashoffset:-1158}}
-.stage figcaption{position:absolute;bottom:0;text-align:center;font-size:13px;color:var(--muted)}
-.stage figcaption strong{color:var(--ink);font-size:16px;margin-right:6px}
-.stage figcaption span{display:inline-block;width:6px;height:6px;background:#7ae2d3;border-radius:50%;margin-right:8px;box-shadow:0 0 13px #2bf3e6}
-.ribbon{border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:21px 0;gap:22px}
-#branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:25px}
-#branches div{border-left:1px solid var(--line);padding-left:24px;position:relative;font-size:13px}
-#branches b{display:block;font-weight:550;color:var(--accent);margin-bottom:3px}
-#branches span,#branches small,.mono{font:11.5px/1.55 var(--mono);overflow-wrap:anywhere}
-#branches small{display:block;color:var(--muted)}
-#branches div:nth-child(1),[data-key=stay]{--accent:var(--stay)}
-#branches div:nth-child(2),[data-key=leap]{--accent:var(--leap)}
-#branches div:nth-child(3),[data-key=later]{--accent:var(--later)}
-#branches b:before,.metric-name:before{display:inline-block;content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:8px}
-#wake{font-size:13px}
-section{margin:76px 0}
-section h2{margin-top:7px}
-#run:not(:has(details[open])){margin:0}
-#editPanel>summary{width:fit-content;margin-top:16px;color:var(--gold);font-size:14px}
-#editPanel:not([open])>summary{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.panel,.card,.proof-card,.receipts li,.merge,.form-grid{background:linear-gradient(145deg,#141d31,#0e1525);border:1px solid var(--line);border-radius:20px;padding:26px;min-width:0}
-.form-grid{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px;border:0;background:none;padding:0}
+button.primary{color:#18121a;background:var(--gold);border:0;font-size:var(--body)}
+button.primary:hover{background:#ffe1b1}
+[hidden]{display:none!important}
+header,nav,.brand,.actions,.run-row,.section-top,.day-switch,.tools,.agent-form,.choices,.agent-links,.ribbon,footer{display:flex;align-items:center;gap:16px}
+header,.wide,section,footer{width:min(1180px,90%);margin-inline:auto}
+header{justify-content:space-between;height:80px;position:relative;z-index:1}
+.brand{font-size:26px;font-weight:710;letter-spacing:-.045em;gap:9px}
+.brand img{width:43px}
+header a{text-decoration:none}
+nav{gap:34px;font-size:var(--small);font-weight:500}
+nav a:hover,summary:hover,footer a:hover{color:var(--gold)}
+#sweaterToggle{font-size:var(--small);padding:9px 15px;font-weight:520;background:#060c2170}
+#sweaterToggle svg{color:var(--gold);width:18px;height:18px}
+.switch{display:flex;width:26px;background:#69718b;padding:3px;border-radius:24px}
+.switch:before{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+[aria-pressed=true] .switch{justify-content:flex-end;background:#16746c}
+.opening{position:relative;background:#010b26;isolation:isolate;min-height:calc(45vw + 305px);display:flex;flex-direction:column;text-align:center}
+.landscape{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:1672/941;z-index:-1;background:url(assets/crossroads.webp) center bottom/100% 100% no-repeat;mask-image:linear-gradient(transparent,#000 23%,#000 89%,transparent)}
+.hero{margin-top:clamp(26px,3vw,64px);padding:0 15px}
+h1{font-size:clamp(54px,7.35vw,136px);letter-spacing:-.062em;line-height:.98;font-weight:530}
+h1 span{font-family:var(--story);font-weight:400;color:var(--gold);letter-spacing:-.055em}
+.hero p{margin:20px auto 24px;font-weight:450;color:#e8edf8}
+#heroRun{gap:24px;padding:14px 25px;box-shadow:0 5px 35px #f6b35921}
+#heroRun span{font-size:1.3em;line-height:1}
+#heroRun:hover span{transform:translateX(3px)}
+#heroRun span{transition:transform .18s ease-out}
+#heroFeedback{display:block;margin:9px auto 0;font-size:var(--small);color:var(--gold)}
+section{margin-block:clamp(72px,8vw,138px)}
+.lede,.note,.role,.hint,.status,.mono,.badge,.disagree,footer,.receipts{color:var(--muted)}
+.lede{margin:.6em 0 1.4em}
+.status,.mono,.hint,.role,.badge,label,summary,.stitch-label,.small,footer{font-size:var(--small);overflow-wrap:anywhere}
+#novi{display:grid;grid-template-columns:35% 1fr;gap:6%;align-items:center;margin-top:38px}
+#guide{position:relative;text-align:center}
+#guide img{width:100%;mix-blend-mode:screen}
+#guide .scene{aspect-ratio:1/1;border-radius:50%;mask-image:radial-gradient(#000 50%,transparent 71%)}
+#noviContent{min-width:0}
+#messages{overflow-y:auto;max-height:290px;scrollbar-color:#647186 transparent}
+#messages p{padding:10px 0}
+#messages .user{color:var(--gold);text-align:right;border-top:1px solid var(--line);margin:12px 0 0 auto}
+#messages b{color:var(--stay)}
+#math{margin:10px 0;color:var(--muted);font-size:var(--small)}
+#balances p{margin-top:8px}
+#messages.history{mask-image:linear-gradient(transparent,#000 28px)}
+.choices,.agent-links,.run-row,.actions,.tools{flex-wrap:wrap;gap:10px}
+.choices{margin:15px 0}
+.choices button{padding:9px 15px;color:#d9e8fd;font-weight:490}
+.agent-form{background:#101e3780;border:1px solid #536784;border-radius:17px;padding:7px;gap:8px}
+.agent-form:focus-within{border-color:var(--gold)}
+.agent-form input{border:0;background:none;margin:0}
+.agent-form button{white-space:nowrap;padding:11px 18px;border-radius:12px}
+input,textarea{border:1px solid var(--line);color:inherit;display:block;border-radius:10px;padding:12px 14px;background:#03122b;width:100%;min-width:0;margin-top:7px}
+input::placeholder{color:#a6b4c9}
+.agent-links{justify-content:space-between;margin-top:14px}
+.agent-links button,.text-button{border:0;border-radius:0;color:var(--gold);padding:0;background:none;font-size:var(--small);text-decoration:underline;text-underline-offset:4px}
+#agentStatus{margin-top:10px}
+#run{margin-block:0}
+#editPanel{border-block:1px solid var(--line);padding-block:18px}
+#editPanel[open]{padding-bottom:36px}
+#editPanel summary{font-size:var(--body)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
 .field{min-width:0}
 .full{grid-column:1/-1}
-label{font-size:13px;color:var(--muted)}
-input,textarea{font:inherit;display:block;width:100%;border-radius:8px;border:1px solid var(--line);background:#0b1120;color:var(--ink);padding:12px;margin-top:6px}
-.run-row{margin:18px 0 10px;flex-wrap:wrap}
-.section-top{justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
-.day-switch{border:1px solid var(--line);background:#111827;gap:2px;padding:5px;border-radius:13px}
-.day-switch button{padding:9px 15px;border:0;background:none;color:var(--muted);font-size:13px;border-radius:9px}
-.day-switch button[aria-pressed=true]{color:var(--ink);background:#2a354b;box-shadow:0 3px 8px #0004}
-.grid,.proof-grid,.receipts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
-.card{display:flex;flex-direction:column;position:relative;overflow:hidden;gap:18px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 10%,#0f1526),#101828 58%);border-color:color-mix(in srgb,var(--accent) 22%,#121a29)}
-.card h3{font-size:clamp(25px,2.3vw,34px)}
-.card .stitch-label,.card summary,.card .letter small,.card .diary b{color:var(--accent)}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:82px}
-.card-head h3{margin-top:8px}
-.card .sweater{width:28%;max-width:106px;flex-shrink:0;transform:rotate(7deg)}
-.card .sweater svg{width:100%;display:block;filter:drop-shadow(0 10px 9px #0004)}
-.letter,.diary{border-block:1px solid var(--line);padding:24px 0;min-height:205px}
-.letter{font-size:21px;line-height:1.42;letter-spacing:-.012em}
-.letter small{display:block;font:italic 16px var(--serif);margin-top:15px}
-.diary{list-style:none;margin:0;font-size:17px;line-height:1.55}
-.diary b{display:block;font:14px var(--mono);margin-bottom:10px}
-details,summary{font-size:14px}
+.run-row{margin:18px 0}
+.section-top,.ribbon,footer{justify-content:space-between;flex-wrap:wrap}
+.section-top h2{margin-bottom:0}
+.day-switch{background:#162442;padding:5px;gap:0;border-radius:99px}
+.day-switch button{font-size:var(--small);border:none;padding:9px 17px;color:#c1cde1}
+.day-switch button[aria-pressed=true]{background:#fff7e6;color:#0b1830}
+#context{max-width:none;margin-top:20px}
+.grid,.proof-grid,.receipts,#branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+[data-key=stay],#branches div:first-child{--accent:var(--stay);--position:0%}
+[data-key=leap],#branches div:nth-child(2){--accent:var(--leap);--position:50%}
+[data-key=later],#branches div:nth-child(3){--accent:var(--later);--position:100%}
+.card{min-width:0;display:flex;flex-direction:column;gap:16px;align-items:flex-start;position:relative}
+.scene{background-image:url(assets/lives.webp);background-position:var(--position) 45%;background-size:300% auto;width:100%;aspect-ratio:1.31;border-radius:16px;position:relative}
+.card .sweater{display:none}
+body.sweater .scene .sweater{display:block;position:absolute;right:0;bottom:-12px;width:47%;filter:drop-shadow(0 4px 10px #080f29);transform:rotate(12deg)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.card h3{color:var(--accent);font-size:var(--title);line-height:1.1}
+.card.chosen .scene{outline:3px solid var(--accent);outline-offset:5px}
+.letter,.diary{font-size:var(--body);line-height:1.65;list-style:none;padding:0;animation:read .2s ease-out}
+@keyframes read{from{opacity:.3;transform:translateY(5px)}}
+.letter small{font-size:var(--small);color:var(--accent);display:block;margin-top:12px}
+.diary b{display:none}
+.card details{margin-top:auto;width:100%}
+summary{color:var(--gold)}
+details h4{margin:14px 0 5px;font-size:var(--body)}
 details ul{padding-left:20px;color:var(--muted)}
-details h4{margin:16px 0 0}
-.role{font-size:11px;overflow-wrap:anywhere}
-.card .choose{margin-top:auto;width:100%;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
-.card.chosen{border-color:var(--accent)}
-.card.chosen .choose{background:var(--accent);color:#10131e}
-.note{font-size:14px}
-#timelineNote{margin-top:15px}
-#context{max-width:100%}
-@media(min-width:1100px){.letter,.diary{min-height:246px}}
-.panel,.proof-grid{margin-top:22px}
-#debate{display:grid;grid-template-columns:1fr 1.3fr;gap:36px}
-#debate h3{font-size:24px;margin-bottom:20px}
-#attacks p{border-left:2px solid var(--accent);padding-left:14px;margin:17px 0;line-height:1.45}
-#attacks b{font:12px var(--mono);color:var(--accent);display:block;margin-bottom:6px}
-#attacks button{margin-top:6px}
-.metric{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));align-items:center;gap:14px;font-size:14px;padding:13px 0;border-bottom:1px solid var(--line)}
-.track{background:#ffffff12;display:block;height:5px;margin-top:5px;border-radius:6px}
-.track i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.card .choose{width:100%;color:var(--accent)}
+.card.chosen .choose{background:var(--accent);color:var(--night)}
+#timelineNote{margin-top:22px}
+#map{background:#0b1b34;width:100%;padding:clamp(50px,6vw,100px) 0}
+#debate{display:grid;grid-template-columns:1fr 1.2fr;gap:8%;margin-top:42px}
+#attacks p{margin-block:22px;border-left:2px solid var(--accent);padding-left:16px}
+#attacks b{display:block;font-size:var(--small);color:var(--accent);font-weight:600}
+.metric{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:16px;font-size:var(--small);padding-block:15px;border-bottom:1px solid var(--line)}
 .metric-name{color:var(--accent)}
-.disagree{margin-top:20px;font-size:14px;color:var(--muted)}
+.track{display:block;margin-top:7px;background:#ffffff17;border-radius:6px;height:6px}
+.track i{display:block;background:var(--accent);height:100%;border-radius:6px}
+.disagree{margin-top:20px}
 .ok{color:var(--stay)}
-.bad,.error{color:#ffa898}
-.merge{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;padding:40px 48px;position:relative;background:radial-gradient(ellipse at 90% 55%,#21435866,transparent 52%),#101728}
-.awaiting #copyEnding,.awaiting>div+div{display:none}
-.merge.awaiting{grid-template-columns:1fr}
-.merge h2{font-size:clamp(30px,3.4vw,47px)}
-.merge .ceremony{color:var(--gold);margin:20px 0 12px}
-.lessons{margin:0 0 22px;padding:0;list-style:none;color:var(--muted)}
-.lessons li{margin:12px 0}
-#mergedSweater{text-align:center}
-#mergedSweater svg{max-width:320px;width:100%;filter:drop-shadow(0 12px 24px #0008);animation:unwind .7s}
-@keyframes unwind{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
-#ugliness{text-align:center;color:var(--gold);margin-top:8px}
-#copyStatus{margin-top:10px}
-#proof,#share{border-top:1px solid var(--line);padding-top:48px}
-#identity,.proof-card,.receipts,pre{overflow-wrap:anywhere}
-#identity{font:13px/1.7 var(--mono);max-width:850px}
-.proof-card h4{margin:8px 0}
-.proof-card a{display:block;margin-top:10px;color:var(--gold)}
-.badge{color:var(--gold);text-transform:uppercase}
-.stitch{margin-top:36px}
-.stitch h3{margin-bottom:10px}
-.receipts{list-style:none;padding:0;font-size:14px}
+.error,.bad{color:#ffbcbc}
+.merge{display:grid;grid-template-columns:1.2fr 1fr;gap:10%;align-items:center}
+.merge.awaiting{grid-template-columns:1fr;text-align:center}
+.awaiting p{margin:auto}
+.awaiting .actions{justify-content:center}
+.awaiting>div+div,.awaiting #copyEnding{display:none}
+#mergedSweater{text-align:center;background:radial-gradient(ellipse,#3a2854,transparent 70%)}
+#mergedSweater svg{width:min(360px,100%);animation:knit .75s ease-out}
+@keyframes knit{from{clip-path:inset(100% 0 0)}}
+.merge>div+div{text-align:center}
+#ugliness{margin:12px auto;color:var(--gold)}
+.ceremony{color:var(--gold)}
+.lessons{list-style:none;padding:0;margin-top:12px}
+.lessons li{margin:16px 0}
+.actions{margin-top:26px}
+#proof,#share{border-top:1px solid var(--line);padding-top:58px}
+.ribbon{margin:24px 0}
+#branches{flex:1}
+#branches span,#branches small{font-size:var(--small);color:var(--muted);display:block;overflow-wrap:anywhere}
+#branches b,.badge{color:var(--accent)}
+#identity,.receipts,.proof-card,pre{overflow-wrap:anywhere}
+#identity{font-size:var(--body)}
+.proof-card,.receipts li{border-top:1px solid var(--line);padding:19px 0}
+.proof-card h4{margin:5px 0}
+.proof-card a{color:var(--gold);display:inline-block;margin:8px 0}
+.stitch{margin-top:32px}
+.receipts{list-style:none;margin-top:15px;padding-left:0}
 .receipts b{color:var(--ink)}
-#forkMode{margin-top:15px}
-pre{white-space:pre-wrap;font-size:12px}
-textarea{min-height:105px}
-footer{border-top:1px solid var(--line);padding:26px 0 36px;font-size:13px}
-footer a{color:var(--ink)}
-/* The optional knit theme stays legible on the same navy foundation. */
-body.sweater{background:repeating-linear-gradient(45deg,#a94ad4 0 10px,#ffc982 10px 20px,#30988a 20px 30px,#161a37 30px 40px)}
-body.sweater .wrap{background:#15102b;border-inline:5px dashed #ffc982}
-body.sweater .card,body.sweater .merge{background:#24193b;border:4px dotted var(--accent,var(--gold))}
-body.sweater .card-head{flex-direction:column-reverse;text-align:center}
-body.sweater .card .sweater{width:70%;max-width:200px;transform:none}
-body.sweater .closing{text-shadow:3px 3px 0 #ae2977}
-body.sweater .eyebrow{color:#83f6da}
-body.sweater .merge{border:8px double #75edd7}
-@media(max-width:1030px){
- .wrap{padding:0 26px}
- nav{gap:15px;font-size:13px}
- h1{font-size:5.9vw}
- .card,.proof-card,.receipts li{padding:18px}
- .grid,.proof-grid,.receipts{gap:12px}
- #branches{gap:12px}
- #branches div{padding-left:12px}
- .letter{font-size:19px}
- .ribbon{gap:14px}
- #debate{grid-template-columns:1fr}
+pre{font:inherit;white-space:pre-wrap}
+textarea{min-height:132px}
+footer{padding:36px 0 52px;border-top:1px solid var(--line)}
+footer p{font-size:var(--body)}
+body.sweater #timelinesSection{background:repeating-linear-gradient(45deg,#743894 0 9px,#f7ae60 9px 18px,#2ca887 18px 27px,#20193e 27px 36px);width:100%;padding:18px 0}
+body.sweater #timelinesSection .wide{background:#191431;padding:34px;border:4px dashed #ffd18a}
+body.sweater #mergedSweater{background:repeating-conic-gradient(#37104e 0 9deg,#1b1b5a 9deg 18deg);border-radius:50%}
+body.sweater .closing{text-shadow:3px 3px #a1367b}
+@media(max-width:1050px){
+ nav{gap:16px}
+ .opening{min-height:calc(45vw + 275px)}
+ .grid,.proof-grid,.receipts{gap:18px}
+ .card h3{font-size:var(--title)}
+ .ribbon{display:block}
+ .tools,#branches{margin-top:15px}
 }
-@media(max-width:850px){
+@media(max-width:830px){
  nav{display:none}
- .hero,.merge{grid-template-columns:1fr}
- .hero{padding:32px 0 18px}
- h1{font-size:clamp(42px,9vw,72px)}
- .hero-content{max-width:590px}
- .stage{width:min(465px,98%);margin:auto}
- .stage img{width:76%}
- .orbits{inset:0;width:100%;height:100%;overflow:hidden}
- .grid,.receipts,.proof-grid,.form-grid{grid-template-columns:minmax(0,1fr)}
- .card-head{min-height:60px}
- .card h3{font-size:30px}
- .letter,.diary{min-height:0}
- .ribbon{flex-wrap:wrap}
- #branches{order:-1;flex-basis:100%}
- #branches div:first-child{border:0;padding:0}
- .merge{padding:26px}
- .tools{flex-wrap:wrap}
- section{margin:50px 0}
- .stage figcaption{bottom:0}
+ .hero p{max-width:460px}
+ .opening{min-height:calc(53vw + 320px)}
+ .landscape{width:122%;left:-11%}
+ .opening{overflow:hidden}
+ #novi{grid-template-columns:26% 1fr;gap:5%}
+ #debate,.merge{grid-template-columns:1fr;gap:38px}
+ .grid,.proof-grid,.receipts{grid-template-columns:1fr;gap:40px}
+ .card{display:grid;grid-template-columns:38% 1fr;align-items:start;gap:10px 24px}
+ .card .scene{grid-row:1/6;aspect-ratio:1}
+ .card>*:not(.scene){grid-column:2}
+ .receipts,.proof-grid{gap:0}
 }
-@media(max-width:540px){
- header{height:70px;gap:5px}
- .wrap{padding:0 17px}
- .brand{font-size:20px;gap:5px}
- .brand img{width:32px}
- #sweaterToggle{padding:8px 11px;font-size:12px;gap:7px}
+@media(max-width:620px){
+ header{height:66px}
+ .brand{font-size:21px;gap:5px}
+ .brand img{width:33px}
+ #sweaterToggle{font-size:13px;gap:6px;padding:8px 10px}
  #sweaterToggle svg{display:none}
- h1{font-size:10.9vw;letter-spacing:-.05em}
- .hero .lede{font-size:15px}
- .actions{gap:8px}
- .actions button{font-size:13px;padding:12px}
- #heroRun{gap:7px}
- .eyebrow,.kicker{font-size:10.5px}
- .day-switch{width:100%;gap:0}
- .day-switch button{font-size:11px;padding:8px 1px;flex:1}
- #branches span,#branches small{font-size:10px}
+ .hero{margin-top:44px}
+ h1{font-size:clamp(46px,12.4vw,68px);line-height:1.02}
+ h1 span{display:block}
+ .hero p{max-width:345px;margin:18px auto 20px}
+ .opening{min-height:calc(84vw + 350px)}
+ .landscape{width:194%;left:-47%;mask-image:linear-gradient(transparent,#000 30%,#000 90%,transparent)}
+ #novi{margin-top:24px;display:block}
+ #guide{float:left;width:82px;margin-right:12px}
+ #noviContent h2{min-height:76px;display:flex;align-items:center}
+ #messages{clear:both}
+ #ask button{white-space:nowrap;padding-inline:15px}
+ .choices{gap:6px}
+ .choices button{padding:8px 11px}
+ .form-grid{grid-template-columns:1fr}
+ .day-switch{width:100%;padding:4px}
+ .day-switch button{padding:9px 2px;flex:1;white-space:nowrap;font-size:13px}
+ .card{display:flex;gap:14px}
+ .card .scene{aspect-ratio:1.42}
+ .grid{gap:56px}
  #branches{gap:7px}
- #branches div{padding-left:7px}
- #branches b{font-size:12px}
- #branches b:before,.metric-name:before{display:none}
- .metric{font-size:12px;gap:6px}
- .panel,.merge{padding:16px}
- .panel{overflow-wrap:anywhere}
- #debate{gap:15px}
- .ribbon{gap:10px}
- .ribbon button{font-size:12px;padding:9px}
- .stage figcaption{font-size:12px}
- .stage figcaption strong{font-size:14px}
- .actions button span{display:none}
- .note{font-size:13px}
+ #branches span,#branches small{font-size:13px}
+ .metric{gap:8px;font-size:13px}
+ body.sweater #timelinesSection .wide{padding:14px}
+ .agent-form input{font-size:16px;padding:9px}
+ .agent-form button{font-size:14px}
 }
-@media(max-width:375px){.switch{display:none}.brand{font-size:18px}.metric{font-size:11px}.wrap{padding:0 12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:365px){.switch{display:none}.hero{margin-top:24px}.brand{font-size:19px}.metric{gap:4px}.day-switch button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head>
 <body>
-<div class="wrap">
+<div class="opening" id="home">
 <header>
   <a href="#home" class="brand"><img src="assets/logo.svg" alt="">Fork Yourself</a>
-  <nav aria-label="Explore"><a href="#timelinesSection">Timelines</a><a href="#map">Decision map</a><a href="#mergeSection">Merge</a><a href="#proof">Proof</a></nav>
+  <nav aria-label="Explore"><a href="#novi">Ask Novi</a><a href="#timelinesSection">Timelines</a><a href="#map">Decision map</a><a href="#mergeSection">Merge</a><a href="#proof">Proof</a></nav>
   <button id="sweaterToggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3q4 5 8 0l4 2 3 9-4 2-2-5v10H7V11l-2 5-4-2 3-9Z"/><path d="M7 15l3-2 3 2 4-2M7 18h10"/></svg>Sweater Mode<span class="switch"></span></button>
 </header>
-<main id="home">
   <div class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">One decision · Three futures</p>
-      <h1>Don't decide alone.<br><em>Fork yourself.</em></h1>
-      <p class="story">“Should I quit my job to start a company?”</p>
-      <p class="lede">Maya’s resignation email is sitting in Drafts. Before she hits send, Novi lives the next 90 days three ways. Each future writes back.</p>
-      <div class="actions">
-        <button class="primary" id="heroRun">Run Maya’s decision <span>→</span></button>
+    <h1>Three lives. <span>One decision.</span></h1>
+    <p>I’m Novi. Before Maya sends her resignation email, I’ll explore three futures and bring back a letter from each.</p>
+    <button id="heroRun" class="primary">Run with Novi <span aria-hidden="true">→</span></button>
+    <span role="status" id="heroFeedback"></span>
+  </div>
+  <div class="landscape" role="img" aria-label="Novi holding a letter at a fork of mint, lavender and amber threads between the office, the city and a studio"></div>
+</div>
+<main>
+  <section id="novi" aria-label="Ask Novi">
+    <div id="guide"><img src="assets/mascot.webp" alt="Novi"></div>
+    <div id="noviContent">
+      <h2>“Should I quit my job to start a company?”</h2>
+      <div id="messages" role="log" aria-live="polite"></div>
+      <details id="math" hidden><summary>Check the math · Leap with zero sales</summary><div id="balances"></div></details>
+      <div id="choices" class="choices"></div>
+      <form class="agent-form" id="ask">
+        <input id="question" aria-label="Ask Novi about this fictional decision" placeholder="Try “I have $8,000 saved”" required maxlength="400" autocomplete="off">
+        <button type="submit" class="primary">Ask Novi</button>
+      </form>
+      <div id="agentStatus" class="status"></div>
+      <div class="agent-links">
+        <a href="#timelinesSection">Read the letters ↓</a>
         <button id="edit" aria-controls="editPanel">Edit scenario</button>
+        <button id="heroProof">See proof</button>
       </div>
-      <p id="wakeStatus" role="status" class="status">Fictional demo · SIMULATED preview</p>
+      <p id="wakeStatus" class="status" role="status"></p>
     </div>
-    <figure class="stage">
-      <svg class="orbits" viewBox="0 0 600 550" aria-hidden="true">
-        <g id="sky"></g>
-        <ellipse class="orbit" cx="300" cy="275" rx="289" ry="147" transform="rotate(-24 300 275)"/>
-        <ellipse class="orbit" cx="300" cy="275" rx="268" ry="205" transform="rotate(31 300 275)"/>
-        <circle class="orbit" cx="300" cy="275" r="248" stroke-dasharray="2 9"/>
-        <circle class="orbit pulse" cx="300" cy="275" r="248"/>
-        <circle cx="503" cy="132" r="4" fill="#ffce85"/><circle cx="78" cy="385" r="3" fill="#78dfcf"/>
-      </svg>
-      <img src="assets/mascot.webp" alt="Novi, a floating ball of teal yarn with amber and blue button eyes and three luminous threads">
-      <figcaption><span></span><strong>Novi</strong> Your decision agent</figcaption>
-    </figure>
-  </div>
-  <div class="ribbon" id="workers">
-    <div><div class="kicker">Base self</div><div class="mono" id="checkpoint">base_self.json</div></div>
-    <div id="branches" aria-live="polite"></div>
-    <div class="tools"><button id="wake">Wake the clones</button><button id="heroProof">See proof ↓</button></div>
-  </div>
+  </section>
   <section aria-label="Scenario" id="run"><details id="editPanel">
-    <summary>Close scenario editor</summary>
+    <summary>Customize Maya’s decision</summary>
     <p class="lede">Explore Maya’s career decision with fictional details only. Edits run as a local simulation on this server. Only the original Maya scenario can reach the fork services and Box.</p>
     <form class="panel" id="runForm">
       <div class="form-grid">
@@ -295,11 +281,11 @@ body.sweater .merge{border:8px double #75edd7}
         </div>
         <div class="field">
           <label for="budget">Budget saved (USD)</label>
-          <input id="budget" type="number" min="0" max="10000000" step="100" value="13200">
+          <input id="budget" type="number" min="0" max="10000000" step="0.01" value="13200">
         </div>
         <div class="field">
           <label for="burn">Monthly burn (USD)</label>
-          <input id="burn" type="number" min="0" max="1000000" step="50" value="2200">
+          <input id="burn" type="number" min="0" max="1000000" step="0.01" value="2200">
           <span class="hint" id="runwayHint"></span>
         </div>
         <div class="field">
@@ -319,9 +305,9 @@ body.sweater .merge{border:8px double #75edd7}
     </form></details>
   </section>
 
-  <section id="timelinesSection" aria-label="Timelines">
+  <section id="timelinesSection" aria-label="Timelines"><div class="wide">
     <div class="section-top">
-      <div><p class="kicker">01 &nbsp; / &nbsp; The fork</p><h2 id="dayTitle">Letters from day 90</h2></div>
+      <div><h2 id="dayTitle">Letters from day 90</h2></div>
       <div class="day-switch" aria-label="Compare matching diary entries" role="group">
         <button data-day="0">Day 1</button><button data-day="1">Day 30</button>
         <button data-day="2">Day 60</button><button data-day="3">Day 90</button><button data-day="4">Letters</button>
@@ -329,19 +315,18 @@ body.sweater .merge{border:8px double #75edd7}
     </div>
     <p class="lede" id="context"></p>
     <div class="grid" id="timelines"></div>
-    <p id="timelineNote" class="note">Each sweater records downside, regret and reversibility in three colored stitches along its hem.</p>
+    <p id="timelineNote" class="note">Open a dossier to see how Novi knits each risk into a sweater.</p></div>
   </section>
-  <section id="map" aria-label="Decision map">
-    <p class="kicker">02 &nbsp; / &nbsp; The disagreement</p><h2>What would change your mind?</h2>
-    <p class="lede">Each future challenges both alternatives. The scores show the trade-offs on a scale of 0 to 10. They’re illustrative, not probabilities.</p>
+  <section id="map" aria-label="Decision map"><div class="wide">
+    <h2>What would change your mind?</h2>
+    <p class="lede">Novi tests each choice against the other two. Scores from 0 to 10 illustrate trade-offs.</p>
     <div id="debate" class="panel">
       <div><h3>Cross-examination</h3><div id="attacks"></div><button id="more">Next three challenges →</button></div>
       <div><h3>Decision map</h3><div id="bars"></div><div class="disagree" id="disagree"></div></div>
     </div>
-  </section>
+  </div></section>
   <section class="merge" aria-label="Merge" id="mergeSection">
     <div>
-      <p class="kicker">03 &nbsp; / &nbsp; The merge</p>
       <h2 id="mergeTitle" class="closing">Which life would you choose?</h2>
       <p class="ceremony" id="ceremony"></p>
       <ul class="lessons" id="lessons"></ul>
@@ -356,10 +341,15 @@ body.sweater .merge{border:8px double #75edd7}
     </div>
   </section>
   <section aria-label="Proof" id="proof">
-    <div class="sec-head"><span class="kicker">04 &nbsp; / &nbsp; Execution proof</span><h2>What's real here</h2></div>
+    <div class="sec-head"><h2>What's real here</h2></div>
+  <div class="ribbon" id="workers">
+    <div><strong>Checkpoint</strong><div class="mono" id="checkpoint">base_self.json</div></div>
+    <div id="branches" aria-live="polite"></div>
+    <div class="tools"><button id="wake">Wake the clones</button></div>
+  </div>
     <p class="lede" id="identity">Service names show the intended route. A matching fingerprint means the workers read the same fictional self.</p>
     <div class="proof-grid" id="proofGrid"></div>
-    <div class="panel stitch">
+    <div class="stitch">
       <h3 style="margin-top:0">Dossier receipts from the last run</h3>
       <p class="note" id="boxMode">Run a decision to generate receipts.</p>
       <ul class="receipts" id="receipts"></ul>
@@ -367,8 +357,8 @@ body.sweater .merge{border:8px double #75edd7}
     </div>
   </section>
 
-  <section aria-label="Share">
-    <div class="sec-head"><span class="kicker">05 &nbsp; / &nbsp; Share</span><h2>Your decision record</h2></div>
+  <section id="share" aria-label="Share">
+    <div class="sec-head"><h2>Your decision record</h2></div>
     <div class="panel">
       <label for="shareBox">Review before sharing</label>
       <textarea class="share-box" id="shareBox" readonly></textarea>
@@ -389,7 +379,7 @@ body.sweater .merge{border:8px double #75edd7}
 "use strict";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SEEDED={"base_self":{"decision":"Should I quit my job to start a company?","persona_name":"Maya (fictional demo persona)","values":["autonomy","craft","financial calm","time with family"],"constraints":["No external funding assumed","Must keep at least 3 months of expenses in reserve","Decision must be reversible or have a kill criteria"],"budget_usd":13200,"monthly_burn_usd":2200,"deadline":"2027-01-31","assumptions":["Current salary covers monthly burn with a small surplus","First customer revenue is possible but not guaranteed by day 60","A comparable job could be found again within 3 months"],"options":["Stay","Leap","Leap in 6 months"],"runway_months":6.0,"checkpoint_note":"Sprite checkpoints capture filesystem and services, not process memory."},"dossiers":[{"key":"stay","name":"Stay","diary":[{"when":"Day 1","entry":"I saved the resignation email as a draft. I slept through the night."},{"when":"Day 30","entry":"Payday. I bought a second monitor for the company I keep meaning to start."},{"when":"Day 60","entry":"I spent another lunch break sketching a product. I still haven’t shown it to anyone."},{"when":"Day 90","entry":"I opened the draft again. The only thing I changed was the date."}],"costs":["90 days without a customer test","I left 6.0 months of savings untouched.","I weighed autonomy against time with family."],"risks":["A steady paycheck makes it easy to postpone the first uncomfortable call."],"what_must_be_true":["I can learn something at work that I would miss by leaving.","I’ll revisit the decision on 2027-01-31.","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["If I still have zero customer conversations by day 30, book one before I give myself more time."],"attacks":["Leap: you need a buyer. With no sales for 60 days, can you protect the $6,600 reserve?","Later: if 10 interviews yield zero interest, why spend another 3 months waiting?"],"letter":"I kept the salary. I also kept wondering. Today I opened that email again. All I changed was the date. Please don’t mistake my relief for an answer.","scores":{"upside":4.0,"downside":3.0,"reversibility":9.0,"regret":7.0,"value_of_waiting":5.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Stay sweater\">\n      <defs><clipPath id=\"knit-stay\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-stay-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#27585f\" stroke=\"#74d8c9\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-stay)\"><rect x=\"0\" y=\"92\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"113\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"134\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"155\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"176\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"197\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"218\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"239\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"260\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"281\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#74d8c9\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-stay-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#74d8c9\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <path d=\"M287 346q24 16 4 27t30 12\" fill=\"none\" stroke=\"#88dfc9\" stroke-width=\"4\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"45.0\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"105.0\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"135.0\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","source":"deterministic-template"},{"key":"leap","name":"Leap","diary":[{"when":"Day 1","entry":"I pressed send. My hands shook until the reply came in. It just said, “Can we talk?”"},{"when":"Day 30","entry":"I showed the prototype to a stranger. She said no and told me exactly why."},{"when":"Day 60","entry":"No sales. I have $8,800 left. Only $2,200 separates me from my reserve."},{"when":"Day 90","entry":"My first invoice cleared just before I hit my reserve. I took a screenshot."}],"costs":["I spend $2,200 a month, starting with $13,200.","Three months of expenses means keeping $6,600 in reserve.","I weighed autonomy against time with family."],"risks":["The first customer may arrive after I run out of money to experiment."],"what_must_be_true":["A customer pays by day 90.","I can find comparable work again if I need to.","I’ll revisit the decision on 2027-01-31.","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["Pause at $6,600 in savings or on day 90 without a paying customer, whichever comes first."],"attacks":["Stay: you assume waiting teaches us something. What will 90 days teach us if we never ship?","Later: what stops 6 months of evening work from becoming another year?"],"letter":"Someone paid me today. I wish you could have heard me laugh. I also wish you’d been here on day 60, when I counted what was left three times.","scores":{"upside":9.0,"downside":7.5,"reversibility":4.0,"regret":4.0,"value_of_waiting":2.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Leap sweater\">\n      <defs><clipPath id=\"knit-leap\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-leap-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#643f76\" stroke=\"#cca1ff\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-leap)\"><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"6\" points=\"0,92 20,106 40,92 60,106 80,92 100,106 120,92 140,106 160,92 180,106 200,92 220,106 240,92 260,106 280,92 300,106 320,92 340,106 360,92 380,106 400,92\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"7\" points=\"0,113 20,127 40,113 60,127 80,113 100,127 120,113 140,127 160,113 180,127 200,113 220,127 240,113 260,127 280,113 300,127 320,113 340,127 360,113 380,127 400,113\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"8\" points=\"0,134 20,148 40,134 60,148 80,134 100,148 120,134 140,148 160,134 180,148 200,134 220,148 240,134 260,148 280,134 300,148 320,134 340,148 360,134 380,148 400,134\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"6\" points=\"0,155 20,169 40,155 60,169 80,155 100,169 120,155 140,169 160,155 180,169 200,155 220,169 240,155 260,169 280,155 300,169 320,155 340,169 360,155 380,169 400,155\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"12\" points=\"0,176 20,190 40,176 60,190 80,176 100,190 120,176 140,190 160,176 180,190 200,176 220,190 240,176 260,190 280,176 300,190 320,176 340,190 360,176 380,190 400,176\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"12\" points=\"0,197 20,211 40,197 60,211 80,197 100,211 120,197 140,211 160,197 180,211 200,197 220,211 240,197 260,211 280,197 300,211 320,197 340,211 360,197 380,211 400,197\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"9\" points=\"0,218 20,232 40,218 60,232 80,218 100,232 120,218 140,232 160,218 180,232 200,218 220,232 240,218 260,232 280,218 300,232 320,218 340,232 360,218 380,232 400,218\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"6\" points=\"0,239 20,253 40,239 60,253 80,239 100,253 120,239 140,253 160,239 180,253 200,239 220,253 240,239 260,253 280,239 300,253 320,239 340,253 360,239 380,253 400,239\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"9\" points=\"0,260 20,274 40,260 60,274 80,260 100,274 120,260 140,274 160,260 180,274 200,260 220,274 240,260 260,274 280,260 300,274 320,260 340,274 360,260 380,274 400,260\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"10\" points=\"0,281 20,295 40,281 60,295 80,281 100,295 120,281 140,295 160,281 180,295 200,281 220,295 240,281 260,295 280,281 300,295 320,281 340,295 360,281 380,295 400,281\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#cca1ff\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-leap-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#cca1ff\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <path d=\"M120 253l47-35 28 13 69-87 24-3\" fill=\"none\" stroke=\"white\" stroke-width=\"5\"/><ellipse cx=\"229\" cy=\"241\" rx=\"18\" ry=\"14\" fill=\"#100e24\" stroke=\"#f9c8ef\" stroke-dasharray=\"4 3\" stroke-width=\"3\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"112.5\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"60.0\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"60.0\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","source":"deterministic-template"},{"key":"later","name":"Leap in 6 months","diary":[{"when":"Day 1","entry":"I kept the draft and booked a customer call. I put a decision on the calendar for six months from now."},{"when":"Day 30","entry":"I made 10 calls after work. The first three sounded like apologies."},{"when":"Day 60","entry":"Two people asked for a price. Neither has paid. Tonight I wrote a proposal instead of another survey."},{"when":"Day 90","entry":"A prospect agreed to a pilot. I’m halfway to my deadline, with a reason to keep going."}],"costs":["Six months of evenings","A slower start than leaving today","I weighed autonomy against time with family."],"risks":["I can spend months preparing and still avoid asking for money."],"what_must_be_true":["Evening work produces evidence that someone will pay.","I keep the six-month decision date.","I’ll revisit the decision on 2027-01-31.","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["If I have no customer evidence by day 90, reconsider the idea before I quit."],"attacks":["Leap: after 90 days without revenue, could we still cover $6,600 in reserves?","Stay: by day 90, what evidence will you have beyond another 3 paychecks?"],"letter":"I sent an email tonight. It went to a customer, not my boss. Two people asked for a price. Tomorrow I’ll ask one of them to pay.","scores":{"upside":8.0,"downside":5.0,"reversibility":7.0,"regret":5.0,"value_of_waiting":8.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Leap in 6 months sweater\">\n      <defs><clipPath id=\"knit-later\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-later-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#784524\" stroke=\"#f3ad5b\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-later)\"><rect x=\"0\" y=\"92\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"8\" points=\"200,92 220,104 240,92 260,104 280,92 300,104 320,92 340,104 360,92 380,104 400,92\"/><rect x=\"0\" y=\"113\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"7\" points=\"200,113 220,125 240,113 260,125 280,113 300,125 320,113 340,125 360,113 380,125 400,113\"/><rect x=\"0\" y=\"134\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"11\" points=\"200,134 220,146 240,134 260,146 280,134 300,146 320,134 340,146 360,134 380,146 400,134\"/><rect x=\"0\" y=\"155\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"8\" points=\"200,155 220,167 240,155 260,167 280,155 300,167 320,155 340,167 360,155 380,167 400,155\"/><rect x=\"0\" y=\"176\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"6\" points=\"200,176 220,188 240,176 260,188 280,176 300,188 320,176 340,188 360,176 380,188 400,176\"/><rect x=\"0\" y=\"197\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"8\" points=\"200,197 220,209 240,197 260,209 280,197 300,209 320,197 340,209 360,197 380,209 400,197\"/><rect x=\"0\" y=\"218\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"9\" points=\"200,218 220,230 240,218 260,230 280,218 300,230 320,218 340,230 360,218 380,230 400,218\"/><rect x=\"0\" y=\"239\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"11\" points=\"200,239 220,251 240,239 260,251 280,239 300,251 320,239 340,251 360,239 380,251 400,239\"/><rect x=\"0\" y=\"260\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"8\" points=\"200,260 220,272 240,260 260,272 280,260 300,272 320,260 340,272 360,260 380,272 400,260\"/><rect x=\"0\" y=\"281\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"8\" points=\"200,281 220,293 240,281 260,293 280,281 300,293 320,281 340,293 360,281 380,293 400,281\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#f3ad5b\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-later-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#f3ad5b\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <path d=\"M200 93v199\" stroke=\"#382e33\" stroke-width=\"6\" stroke-dasharray=\"7 5\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"75.0\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"75.0\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"105.0\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","source":"deterministic-template"}],"disagreement_check":{"ok":true,"total_attacks":6,"regret_spread":3.0,"rule":"Clones must disagree with numbers and premises. Easy consensus = weak run."},"decision_map":{"upside":{"Stay":4.0,"Leap":9.0,"Leap in 6 months":8.0},"downside":{"Stay":3.0,"Leap":7.5,"Leap in 6 months":5.0},"reversibility":{"Stay":9.0,"Leap":4.0,"Leap in 6 months":7.0},"regret":{"Stay":7.0,"Leap":4.0,"Leap in 6 months":5.0},"value_of_waiting":{"Stay":5.0,"Leap":2.0,"Leap in 6 months":8.0}},"merge":{"ugliness":46,"chosen_timeline":"Leap in 6 months","lessons_absorbed":["From Stay — If I still have zero customer conversations by day 30, book one before I give myself more time.","From Leap — Pause at $6,600 in savings or on day 90 without a paying customer, whichever comes first."],"ceremony":"Keep one path and carry the other two lessons with you. This choice changes the story only. It leaves the Sprites untouched.","merged_sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Merged: wearing the decision sweater\">\n      <defs><clipPath id=\"knit-merged\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-merged-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#582e81\" stroke=\"#36e0c6\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-merged)\"><polyline fill=\"none\" stroke=\"#36e0c6\" stroke-width=\"10\" points=\"0,92 20,104 40,92 60,104 80,92 100,104 120,92 140,104 160,92 180,104 200,92 220,104 240,92 260,104 280,92 300,104 320,92 340,104 360,92 380,104 400,92\"/><polyline fill=\"none\" stroke=\"#ffd083\" stroke-width=\"11\" points=\"0,113 20,125 40,113 60,125 80,113 100,125 120,113 140,125 160,113 180,125 200,113 220,125 240,113 260,125 280,113 300,125 320,113 340,125 360,113 380,125 400,113\"/><circle cx=\"38\" cy=\"114\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"114\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"114\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"114\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"114\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"114\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#ed76bb\" stroke-width=\"10\" points=\"0,134 20,146 40,134 60,146 80,134 100,146 120,134 140,146 160,134 180,146 200,134 220,146 240,134 260,146 280,134 300,146 320,134 340,146 360,134 380,146 400,134\"/><polyline fill=\"none\" stroke=\"#9b8aff\" stroke-width=\"10\" points=\"0,155 20,167 40,155 60,167 80,155 100,167 120,155 140,167 160,155 180,167 200,155 220,167 240,155 260,167 280,155 300,167 320,155 340,167 360,155 380,167 400,155\"/><circle cx=\"38\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"156\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"156\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"156\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"156\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"156\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"156\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#36e0c6\" stroke-width=\"9\" points=\"0,176 20,188 40,176 60,188 80,176 100,188 120,176 140,188 160,176 180,188 200,176 220,188 240,176 260,188 280,176 300,188 320,176 340,188 360,176 380,188 400,176\"/><polyline fill=\"none\" stroke=\"#ffd083\" stroke-width=\"11\" points=\"0,197 20,209 40,197 60,209 80,197 100,209 120,197 140,209 160,197 180,209 200,197 220,209 240,197 260,209 280,197 300,209 320,197 340,209 360,197 380,209 400,197\"/><circle cx=\"38\" cy=\"198\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"198\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"198\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"198\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"198\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"198\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"198\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"198\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"198\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"198\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#ed76bb\" stroke-width=\"10\" points=\"0,218 20,230 40,218 60,230 80,218 100,230 120,218 140,230 160,218 180,230 200,218 220,230 240,218 260,230 280,218 300,230 320,218 340,230 360,218 380,230 400,218\"/><polyline fill=\"none\" stroke=\"#9b8aff\" stroke-width=\"6\" points=\"0,239 20,251 40,239 60,251 80,239 100,251 120,239 140,251 160,239 180,251 200,239 220,251 240,239 260,251 280,239 300,251 320,239 340,251 360,239 380,251 400,239\"/><circle cx=\"38\" cy=\"240\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"240\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"240\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"240\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"240\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"240\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"240\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"240\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"240\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"240\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#36e0c6\" stroke-width=\"7\" points=\"0,260 20,272 40,260 60,272 80,260 100,272 120,260 140,272 160,260 180,272 200,260 220,272 240,260 260,272 280,260 300,272 320,260 340,272 360,260 380,272 400,260\"/><polyline fill=\"none\" stroke=\"#ffd083\" stroke-width=\"11\" points=\"0,281 20,293 40,281 60,293 80,281 100,293 120,281 140,293 160,281 180,293 200,281 220,293 240,281 260,293 280,281 300,293 320,281 340,293 360,281 380,293 400,281\"/><circle cx=\"38\" cy=\"282\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"282\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"282\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"282\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"282\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"282\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"282\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"282\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"282\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"282\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#36e0c6\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-merged-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#36e0c6\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <circle cx=\"200\" cy=\"191\" r=\"53\" fill=\"#131337\" stroke=\"#ffe197\" stroke-dasharray=\"5 3\" stroke-width=\"6\"/><path d=\"M170 165q0 28 30 28t30-28m-30 62v-62\" fill=\"none\" stroke=\"#fff1c8\" stroke-width=\"5\"/><circle cx=\"170\" cy=\"165\" r=\"10\" fill=\"#36e0c6\"/><circle cx=\"200\" cy=\"165\" r=\"10\" fill=\"#ed76bb\"/><circle cx=\"230\" cy=\"165\" r=\"10\" fill=\"#ffd083\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"77.55\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"79.95\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"100.05\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","closing_line":"I lived three lives. I'm wearing the decision."},"tagline":"Don't decide alone. Fork yourself.","story":"Maya has a resignation email in Drafts. Novi follows three possible futures before she hits send."};
+const SEEDED={"base_self":{"decision":"Should I quit my job to start a company?","persona_name":"Maya (fictional demo persona)","values":["autonomy","craft","financial calm","time with family"],"constraints":["No external funding assumed","Must keep at least 3 months of expenses in reserve","Decision must be reversible or have a kill criteria"],"budget_usd":13200,"monthly_burn_usd":2200,"deadline":"2027-01-31","assumptions":["Current salary covers monthly burn with a small surplus","First customer revenue is possible but not guaranteed by day 60","A comparable job could be found again within 3 months"],"options":["Stay","Leap","Leap in 6 months"],"runway_months":6.0,"checkpoint_note":"Sprite checkpoints capture filesystem and services, not process memory."},"dossiers":[{"key":"stay","name":"Stay","diary":[{"when":"Day 1","entry":"I saved the resignation email as a draft. I slept through the night."},{"when":"Day 30","entry":"Payday. I bought a second monitor for the company I keep meaning to start."},{"when":"Day 60","entry":"I spent another lunch break sketching a product. My savings are still at $13,200. Nobody has seen the sketch."},{"when":"Day 90","entry":"I opened the draft again. The only thing I changed was the date."}],"costs":["90 days without a customer test","I left 6.0 months of savings untouched.","I weighed autonomy against time with family."],"risks":["A steady paycheck makes it easy to postpone the first uncomfortable call."],"what_must_be_true":["I can learn something at work that I would miss by leaving.","I’ll revisit the decision on 2027-01-31.","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["If I still have zero customer conversations by day 30, book one before I give myself more time."],"attacks":["Leap: you need a buyer. With no sales for 60 days, can you protect the $6,600 reserve?","Later: if 10 interviews yield zero interest, why spend another 3 months waiting?"],"letter":"I kept the salary. I also kept wondering. Today I opened that email again. All I changed was the date. Please don’t mistake my relief for an answer.","scores":{"upside":4.0,"downside":3.0,"reversibility":9.0,"regret":7.0,"value_of_waiting":5.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Stay sweater\">\n      <defs><clipPath id=\"knit-stay\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-stay-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#27585f\" stroke=\"#74d8c9\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-stay)\"><rect x=\"0\" y=\"92\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"113\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"134\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"155\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"176\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"197\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"218\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"239\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/><rect x=\"0\" y=\"260\" width=\"400\" height=\"12\" fill=\"#74d8c9\"/><rect x=\"0\" y=\"281\" width=\"400\" height=\"6\" fill=\"#e5f8e6\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#74d8c9\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-stay-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#74d8c9\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <path d=\"M287 346q24 16 4 27t30 12\" fill=\"none\" stroke=\"#88dfc9\" stroke-width=\"4\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"45.0\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"105.0\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"135.0\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","source":"deterministic-template"},{"key":"leap","name":"Leap","diary":[{"when":"Day 1","entry":"I pressed send. My hands shook until the reply came in. It just said, “Can we talk?”"},{"when":"Day 30","entry":"I showed the prototype to a stranger. She said no and told me exactly why."},{"when":"Day 60","entry":"No sales. I have $8,800 left. Only $2,200 separates me from my reserve."},{"when":"Day 90","entry":"My first invoice cleared just before I hit my reserve. I took a screenshot."}],"costs":["I spend $2,200 a month, starting with $13,200.","Three months of expenses means keeping $6,600 in reserve.","I weighed autonomy against time with family."],"risks":["The first customer may arrive after I run out of money to experiment."],"what_must_be_true":["A customer pays by day 90.","I can find comparable work again if I need to.","I’ll revisit the decision on 2027-01-31.","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["Pause at $6,600 in savings or on day 90 without a paying customer, whichever comes first."],"attacks":["Stay: you assume waiting teaches us something. What will 90 days teach us if we never ship?","Later: what stops 6 months of evening work from becoming another year?"],"letter":"Someone paid me today. I wish you could have heard me laugh. I also wish you’d been here on day 60, when I counted what was left three times.","scores":{"upside":9.0,"downside":7.5,"reversibility":4.0,"regret":4.0,"value_of_waiting":2.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Leap sweater\">\n      <defs><clipPath id=\"knit-leap\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-leap-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#643f76\" stroke=\"#cca1ff\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-leap)\"><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"6\" points=\"0,92 20,106 40,92 60,106 80,92 100,106 120,92 140,106 160,92 180,106 200,92 220,106 240,92 260,106 280,92 300,106 320,92 340,106 360,92 380,106 400,92\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"7\" points=\"0,113 20,127 40,113 60,127 80,113 100,127 120,113 140,127 160,113 180,127 200,113 220,127 240,113 260,127 280,113 300,127 320,113 340,127 360,113 380,127 400,113\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"8\" points=\"0,134 20,148 40,134 60,148 80,134 100,148 120,134 140,148 160,134 180,148 200,134 220,148 240,134 260,148 280,134 300,148 320,134 340,148 360,134 380,148 400,134\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"6\" points=\"0,155 20,169 40,155 60,169 80,155 100,169 120,155 140,169 160,155 180,169 200,155 220,169 240,155 260,169 280,155 300,169 320,155 340,169 360,155 380,169 400,155\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"12\" points=\"0,176 20,190 40,176 60,190 80,176 100,190 120,176 140,190 160,176 180,190 200,176 220,190 240,176 260,190 280,176 300,190 320,176 340,190 360,176 380,190 400,176\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"12\" points=\"0,197 20,211 40,197 60,211 80,197 100,211 120,197 140,211 160,197 180,211 200,197 220,211 240,197 260,211 280,197 300,211 320,197 340,211 360,197 380,211 400,197\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"9\" points=\"0,218 20,232 40,218 60,232 80,218 100,232 120,218 140,232 160,218 180,232 200,218 220,232 240,218 260,232 280,218 300,232 320,218 340,232 360,218 380,232 400,218\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"6\" points=\"0,239 20,253 40,239 60,253 80,239 100,253 120,239 140,253 160,239 180,253 200,239 220,253 240,239 260,253 280,239 300,253 320,239 340,253 360,239 380,253 400,239\"/><polyline fill=\"none\" stroke=\"#cca1ff\" stroke-width=\"9\" points=\"0,260 20,274 40,260 60,274 80,260 100,274 120,260 140,274 160,260 180,274 200,260 220,274 240,260 260,274 280,260 300,274 320,260 340,274 360,260 380,274 400,260\"/><polyline fill=\"none\" stroke=\"#fbd4dc\" stroke-width=\"10\" points=\"0,281 20,295 40,281 60,295 80,281 100,295 120,281 140,295 160,281 180,295 200,281 220,295 240,281 260,295 280,281 300,295 320,281 340,295 360,281 380,295 400,281\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#cca1ff\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-leap-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#cca1ff\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <path d=\"M120 253l47-35 28 13 69-87 24-3\" fill=\"none\" stroke=\"white\" stroke-width=\"5\"/><ellipse cx=\"229\" cy=\"241\" rx=\"18\" ry=\"14\" fill=\"#100e24\" stroke=\"#f9c8ef\" stroke-dasharray=\"4 3\" stroke-width=\"3\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"112.5\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"60.0\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"60.0\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","source":"deterministic-template"},{"key":"later","name":"Leap in 6 months","diary":[{"when":"Day 1","entry":"I kept the draft and booked a customer call. I put a decision on the calendar for six months from now."},{"when":"Day 30","entry":"I made 10 calls after work. The first three sounded like apologies."},{"when":"Day 60","entry":"Two people asked for a price. Neither has paid. Tonight I wrote a proposal instead of another survey."},{"when":"Day 90","entry":"A prospect agreed to a pilot. I’m halfway to my deadline, with a reason to keep going."}],"costs":["Six months of evenings","A slower start than leaving today","I weighed autonomy against time with family."],"risks":["I can spend months preparing and still avoid asking for money."],"what_must_be_true":["Evening work produces evidence that someone will pay.","I keep the six-month decision date.","I’ll revisit the decision on 2027-01-31.","My boundary: No external funding assumed","My starting assumption: Current salary covers monthly burn with a small surplus"],"kill_criteria":["If I have no customer evidence by day 90, reconsider the idea before I quit."],"attacks":["Leap: after 90 days without revenue, could we still cover $6,600 in reserves?","Stay: by day 90, what evidence will you have beyond another 3 paychecks?"],"letter":"I sent an email tonight. It went to a customer, not my boss. Two people asked for a price. Tomorrow I’ll ask one of them to pay.","scores":{"upside":8.0,"downside":5.0,"reversibility":7.0,"regret":5.0,"value_of_waiting":8.0},"sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Leap in 6 months sweater\">\n      <defs><clipPath id=\"knit-later\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-later-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#784524\" stroke=\"#f3ad5b\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-later)\"><rect x=\"0\" y=\"92\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"8\" points=\"200,92 220,104 240,92 260,104 280,92 300,104 320,92 340,104 360,92 380,104 400,92\"/><rect x=\"0\" y=\"113\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"7\" points=\"200,113 220,125 240,113 260,125 280,113 300,125 320,113 340,125 360,113 380,125 400,113\"/><rect x=\"0\" y=\"134\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"11\" points=\"200,134 220,146 240,134 260,146 280,134 300,146 320,134 340,146 360,134 380,146 400,134\"/><rect x=\"0\" y=\"155\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"8\" points=\"200,155 220,167 240,155 260,167 280,155 300,167 320,155 340,167 360,155 380,167 400,155\"/><rect x=\"0\" y=\"176\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"6\" points=\"200,176 220,188 240,176 260,188 280,176 300,188 320,176 340,188 360,176 380,188 400,176\"/><rect x=\"0\" y=\"197\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"8\" points=\"200,197 220,209 240,197 260,209 280,197 300,209 320,197 340,209 360,197 380,209 400,197\"/><rect x=\"0\" y=\"218\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"9\" points=\"200,218 220,230 240,218 260,230 280,218 300,230 320,218 340,230 360,218 380,230 400,218\"/><rect x=\"0\" y=\"239\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"11\" points=\"200,239 220,251 240,239 260,251 280,239 300,251 320,239 340,251 360,239 380,251 400,239\"/><rect x=\"0\" y=\"260\" width=\"200\" height=\"12\" fill=\"#f3ad5b\"/><polyline fill=\"none\" stroke=\"#f3ad5b\" stroke-width=\"8\" points=\"200,260 220,272 240,260 260,272 280,260 300,272 320,260 340,272 360,260 380,272 400,260\"/><rect x=\"0\" y=\"281\" width=\"200\" height=\"6\" fill=\"#ffebbe\"/><polyline fill=\"none\" stroke=\"#ffebbe\" stroke-width=\"8\" points=\"200,281 220,293 240,281 260,293 280,281 300,293 320,281 340,293 360,281 380,293 400,281\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#f3ad5b\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-later-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#f3ad5b\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <path d=\"M200 93v199\" stroke=\"#382e33\" stroke-width=\"6\" stroke-dasharray=\"7 5\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"75.0\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"75.0\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"105.0\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","source":"deterministic-template"}],"disagreement_check":{"ok":true,"total_attacks":6,"regret_spread":3.0,"rule":"Clones must disagree with numbers and premises. Easy consensus = weak run."},"decision_map":{"upside":{"Stay":4.0,"Leap":9.0,"Leap in 6 months":8.0},"downside":{"Stay":3.0,"Leap":7.5,"Leap in 6 months":5.0},"reversibility":{"Stay":9.0,"Leap":4.0,"Leap in 6 months":7.0},"regret":{"Stay":7.0,"Leap":4.0,"Leap in 6 months":5.0},"value_of_waiting":{"Stay":5.0,"Leap":2.0,"Leap in 6 months":8.0}},"merge":{"ugliness":46,"chosen_timeline":"Leap in 6 months","lessons_absorbed":["From Stay · If I still have zero customer conversations by day 30, book one before I give myself more time.","From Leap · Pause at $6,600 in savings or on day 90 without a paying customer, whichever comes first."],"ceremony":"Keep one path and carry the other two lessons with you. This choice changes the story only. It leaves the Sprites untouched.","merged_sweater_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"Merged: wearing the decision sweater\">\n      <defs><clipPath id=\"knit-merged\"><path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\"/><\/clipPath>\n      <pattern id=\"knit-merged-rib\" width=\"7\" height=\"9\" patternUnits=\"userSpaceOnUse\">\n        <path d=\"M0 1l3.5 6L7 1\" stroke=\"#fff\" stroke-opacity=\".22\" fill=\"none\" stroke-width=\"1.7\"/>\n      <\/pattern><\/defs>\n      <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"#582e81\" stroke=\"#36e0c6\" stroke-width=\"3\"/>\n      <g clip-path=\"url(#knit-merged)\"><polyline fill=\"none\" stroke=\"#36e0c6\" stroke-width=\"10\" points=\"0,92 20,104 40,92 60,104 80,92 100,104 120,92 140,104 160,92 180,104 200,92 220,104 240,92 260,104 280,92 300,104 320,92 340,104 360,92 380,104 400,92\"/><polyline fill=\"none\" stroke=\"#ffd083\" stroke-width=\"11\" points=\"0,113 20,125 40,113 60,125 80,113 100,125 120,113 140,125 160,113 180,125 200,113 220,125 240,113 260,125 280,113 300,125 320,113 340,125 360,113 380,125 400,113\"/><circle cx=\"38\" cy=\"114\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"114\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"114\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"114\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"114\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"114\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"114\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#ed76bb\" stroke-width=\"10\" points=\"0,134 20,146 40,134 60,146 80,134 100,146 120,134 140,146 160,134 180,146 200,134 220,146 240,134 260,146 280,134 300,146 320,134 340,146 360,134 380,146 400,134\"/><polyline fill=\"none\" stroke=\"#9b8aff\" stroke-width=\"10\" points=\"0,155 20,167 40,155 60,167 80,155 100,167 120,155 140,167 160,155 180,167 200,155 220,167 240,155 260,167 280,155 300,167 320,155 340,167 360,155 380,167 400,155\"/><circle cx=\"38\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"156\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"156\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"156\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"156\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"156\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"156\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"156\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#36e0c6\" stroke-width=\"9\" points=\"0,176 20,188 40,176 60,188 80,176 100,188 120,176 140,188 160,176 180,188 200,176 220,188 240,176 260,188 280,176 300,188 320,176 340,188 360,176 380,188 400,176\"/><polyline fill=\"none\" stroke=\"#ffd083\" stroke-width=\"11\" points=\"0,197 20,209 40,197 60,209 80,197 100,209 120,197 140,209 160,197 180,209 200,197 220,209 240,197 260,209 280,197 300,209 320,197 340,209 360,197 380,209 400,197\"/><circle cx=\"38\" cy=\"198\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"198\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"198\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"198\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"198\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"198\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"198\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"198\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"198\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"198\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#ed76bb\" stroke-width=\"10\" points=\"0,218 20,230 40,218 60,230 80,218 100,230 120,218 140,230 160,218 180,230 200,218 220,230 240,218 260,230 280,218 300,230 320,218 340,230 360,218 380,230 400,218\"/><polyline fill=\"none\" stroke=\"#9b8aff\" stroke-width=\"6\" points=\"0,239 20,251 40,239 60,251 80,239 100,251 120,239 140,251 160,239 180,251 200,239 220,251 240,239 260,251 280,239 300,251 320,239 340,251 360,239 380,251 400,239\"/><circle cx=\"38\" cy=\"240\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"240\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"240\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"240\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"240\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"240\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"240\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"240\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"240\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"240\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><polyline fill=\"none\" stroke=\"#36e0c6\" stroke-width=\"7\" points=\"0,260 20,272 40,260 60,272 80,260 100,272 120,260 140,272 160,260 180,272 200,260 220,272 240,260 260,272 280,260 300,272 320,260 340,272 360,260 380,272 400,260\"/><polyline fill=\"none\" stroke=\"#ffd083\" stroke-width=\"11\" points=\"0,281 20,293 40,281 60,293 80,281 100,293 120,281 140,293 160,281 180,293 200,281 220,293 240,281 260,293 280,281 300,293 320,281 340,293 360,281 380,293 400,281\"/><circle cx=\"38\" cy=\"282\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"74\" cy=\"282\" r=\"6\" fill=\"#ffd083\" stroke=\"#fff\"/><circle cx=\"110\" cy=\"282\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"146\" cy=\"282\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/><circle cx=\"182\" cy=\"282\" r=\"6\" fill=\"#9b8aff\" stroke=\"#fff\"/><circle cx=\"218\" cy=\"282\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"254\" cy=\"282\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"290\" cy=\"282\" r=\"6\" fill=\"#582e81\" stroke=\"#fff\"/><circle cx=\"326\" cy=\"282\" r=\"6\" fill=\"#ed76bb\" stroke=\"#fff\"/><circle cx=\"362\" cy=\"282\" r=\"6\" fill=\"#36e0c6\" stroke=\"#fff\"/>\n        <path d=\"M101 198l4-65m190 0 4 65M12 269l78 26m220 0 78-26M90 340q110 17 220 0\" stroke=\"#36e0c6\" stroke-width=\"9\" fill=\"none\"/>\n        <path d=\"M147 49 Q200 77 253 49 L311 77 Q327 86 332 109 L384 286 L331 304 L295 195 L300 345 Q200 362 100 345 L105 195 L69 304 L16 286 L68 109 Q73 86 89 77 Z\" fill=\"url(#knit-merged-rib)\"/>\n      <\/g>\n      <path d=\"M147 49q53 71 106 0\" stroke=\"#36e0c6\" stroke-width=\"15\" fill=\"#15172a\"/>\n      <circle cx=\"200\" cy=\"191\" r=\"53\" fill=\"#131337\" stroke=\"#ffe197\" stroke-dasharray=\"5 3\" stroke-width=\"6\"/><path d=\"M170 165q0 28 30 28t30-28m-30 62v-62\" fill=\"none\" stroke=\"#fff1c8\" stroke-width=\"5\"/><circle cx=\"170\" cy=\"165\" r=\"10\" fill=\"#36e0c6\"/><circle cx=\"200\" cy=\"165\" r=\"10\" fill=\"#ed76bb\"/><circle cx=\"230\" cy=\"165\" r=\"10\" fill=\"#ffd083\"/><rect x=\"125\" y=\"300\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"300\" width=\"77.55\" height=\"6\" rx=\"3\" fill=\"#ef99c5\"/><rect x=\"125\" y=\"310\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"310\" width=\"79.95\" height=\"6\" rx=\"3\" fill=\"#ffc46d\"/><rect x=\"125\" y=\"320\" width=\"150\" height=\"6\" rx=\"3\" fill=\"#1a2034\"/><rect x=\"125\" y=\"320\" width=\"100.05\" height=\"6\" rx=\"3\" fill=\"#59dbc6\"/><\/svg>","closing_line":"I lived three lives. I'm wearing the decision."},"tagline":"Don't decide alone. Fork yourself.","story":"Maya has a resignation email in Drafts. Novi follows three possible futures before she hits send."};
 let state={data:null,chosen:null};
 
 const routes=[
@@ -400,14 +390,16 @@ const routes=[
 function stepFor(data,key){return data.fork_orchestration?.steps.find(s=>s.key===key);}
 function role(data,key){
   const step=stepFor(data,key);
+  if(step?.mode==="capture")return step.target+" · saved run";
   return step?.status==="alive" ? step.target+(step.url?.startsWith("http://127.")||data.fork_orchestration.mode.includes("local services")?" · local":" · alive") : "SIMULATED · "+key;
 }
 function branches(data,waking=false){
   $("branches").innerHTML=routes.map(r=>{
     const step=stepFor(data,r.key);
-    const status=waking?"waking…":step?.status||"preview";
+    const status=waking?"checking…":step?.status||"preview";
     return '<div><b>'+r.title+'</b><span>'+r.name+'</span><small>'+esc(status)+'</small></div>';
   }).join("");
+  $("wake").textContent=data.proof?.captures?"Reload Maya":"Wake the clones";
   $("checkpoint").textContent=data.proof?.checkpoint||"base_self.json";
 }
 
@@ -418,18 +410,97 @@ let day=4,round=0;
 const labels=["Stay","Leap","Later"];
 const days=["Day 1","Day 30","Day 60","Day 90"];
 const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
-$("sky").innerHTML=Array.from({length:105},(_,i)=>
-  '<circle cx="'+((i*i*71+17*i)%591)+'" cy="'+((i*139+29)%542)+'" r="'+(.5+i%4*.28)+'" opacity="'+(.2+i%5*.12)+'" fill="#c7f1ff"/>').join("");
+let goal=null,delayed=false,busy=false;
+const picks=["Protect savings","Maximize upside","Test demand"];
+function say(text,who="Novi"){
+  const p=document.createElement("p"),b=document.createElement("b");
+  b.textContent=who+" · ";
+  if(who==="You")p.className="user";
+  p.append(b,document.createTextNode(text));
+  $("messages").append(p);
+  $("messages").scrollTop=$("messages").scrollHeight;
+  $("messages").classList.toggle("history",$("messages").scrollTop>0);
+}
+$("messages").onscroll=()=>$("messages").classList.toggle("history",$("messages").scrollTop>0);
+function options(items){
+  $("choices").replaceChildren();
+  for(const item of items){
+    const b=document.createElement("button");
+    b.textContent=item;b.onclick=()=>askNovi(item);$("choices").append(b);
+  }
+}
+function guide(key){
+  if(!key){$("guide").innerHTML='<img src="assets/mascot.webp" alt="Novi">';return;}
+  const art=document.createElement("div");
+  art.dataset.key=key;art.className="scene";
+  art.setAttribute("role","img");art.setAttribute("aria-label","Novi exploring "+key);
+  $("guide").replaceChildren(art);
+}
+function startAgent(data){
+  $("math").hidden=true;$("math").open=false;goal=null;delayed=false;guide(null);$("messages").replaceChildren();
+  $("noviContent").querySelector("h2").textContent="“"+data.base_self.decision+"”";
+  const base=data.base_self;
+  say("Maya has "+money(base.budget_usd)+" saved and spends "+money(base.monthly_burn_usd)+" a month. "+
+     (data.novi?.answer||"Keeping three months in reserve gives her 90 days to test the idea. What matters most to her?"));
+  options(picks);
+  $("agentStatus").textContent=location.protocol==="file:"?"Preview only. Start the Python service for chat.":"Decision rules · Fictional inputs only";
+}
+function syncInputs(base){
+  for(const [id,field] of Object.entries({decision:"decision",budget:"budget_usd",burn:"monthly_burn_usd",values:"values",constraints:"constraints",deadline:"deadline",assumptions:"assumptions"})){
+    const v=base[field];$(id).value=Array.isArray(v)?v.join(", "):v;
+  }
+  runway();
+}
+function lock(on){
+  busy=on;
+  document.querySelectorAll("#ask button,#choices button,#heroRun,#wake,#runBtn").forEach(el=>el.disabled=on);
+}
+async function askNovi(message){
+  if(busy||!message.trim())return;
+  say(message,"You");lock(true);$("agentStatus").textContent="Comparing 30, 60 and 90 days…";
+  try{
+    const res=await fetch("/api/novi",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message,goal,delayed,base_self:state.data.base_self})});
+    if(!res.ok)throw new Error(String(res.status));
+    const result=await res.json();
+    if(result.run){
+      state.chosen=null;day=result.delayed?3:2;round=0;
+      renderAll(result.run);syncInputs(result.run.base_self);
+      $("wakeStatus").textContent="Simulated here · No changes sent to the forks or Box";
+      $("noviContent").querySelector("h2").textContent="“"+result.run.base_self.decision+"”";
+    }
+    goal=result.goal;delayed=result.delayed;guide(result.pick);
+    say(result.answer);options(result.options);
+    if(result.goal){
+      const more=document.createElement("button");
+      more.textContent="Switch priority";more.onclick=()=>options(picks);$("choices").append(more);
+    }
+    $("math").hidden=result.action==="unknown";
+    $("balances").replaceChildren(...result.tests.map(t=>{
+      const p=document.createElement("p");
+      p.textContent="Day "+t.day+" · "+money(t.balance)+" balance · "+money(Math.abs(t.above_reserve))+
+        (t.above_reserve<0?" below reserve":" above reserve");
+      return p;
+    }));
+    $("agentStatus").textContent="Novi · "+result.source+" · "+(result.changed||result.delayed?"Scenario updated locally":"Fictional inputs only");
+    $("question").value="";
+  }catch(e){
+    $("agentStatus").textContent=e.message==="400"?"Check the amount. Use US dollars and one change at a time.":"Novi is unavailable. Start the Python app to chat. The preview is still available.";
+  }finally{lock(false);}
+}
+$("ask").onsubmit=e=>{e.preventDefault();askNovi($("question").value);};
+
 function renderTimelines(data){
   const base=data.base_self;
   $("context").textContent=base.decision+" · "+money(base.budget_usd)+" saved · "+money(base.monthly_burn_usd)+"/month · "+(base.monthly_burn_usd?base.runway_months+" months of runway":"no monthly expenses");
   $("timelines").innerHTML=data.dossiers.map((d,i)=>`
   <article class="card ${state.chosen===d.key?"chosen":""}" data-key="${d.key}">
-    <div class="card-head"><div><p class="stitch-label">Timeline 0${i+1}</p><h3>${esc(d.name)}</h3></div>
+    <div class="scene" role="img" aria-label="Novi in the ${esc(d.name)} timeline">
     <div class="sweater">${d.sweater_svg}</div></div>
-    <blockquote class="letter">“${esc(d.letter)}”<small>— Maya, ${labels[i]}</small></blockquote>
+    <h3>${esc(d.name)}</h3>
+    <blockquote class="letter">“${esc(d.letter)}”<small>Maya, ${labels[i]}</small></blockquote>
     <ul class="diary">${d.diary.map(e=>`<li><b>${esc(e.when)}</b>${esc(e.entry)}</li>`).join("")}</ul>
-    <details><summary>Open dossier</summary>
+    <details><summary>Open dossier</summary><div style="max-width:180px;margin:auto">${d.sweater_svg.replaceAll("knit-"+d.key,"file-"+d.key)}</div>
       ${listBlock("Costs",d.costs)}${listBlock("Risks",d.risks)}
       ${listBlock("What must be true",d.what_must_be_true)}
       ${listBlock("When to stop",d.kill_criteria)}
@@ -444,6 +515,7 @@ function renderTimelines(data){
 }
 function showDay(i){
   day=i;
+  document.querySelector(".agent-links a").textContent=i===4?"Read the letters ↓":"Compare timelines ↓";
   $("dayTitle").textContent=i===4?"Letters from day 90":days[i]+" in three lives";
   document.querySelectorAll("[data-day]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.day)===i)));
   document.querySelectorAll(".card").forEach(card=>{
@@ -504,7 +576,7 @@ function renderProof(data){
     const config=data.proof?.sprites.find(s=>s.key===r.key);
     const url=config?.url||"";
     const link=(!execution||step?.status==="alive")&&(Boolean(url)||(r.key==="later"&&data.proof?.disk));
-    return '<div class="proof-card"><span class="badge">'+esc(r.title)+'</span><h4>'+r.name+
+    return '<div class="proof-card"><h4>'+r.name+
       '</h4><p>'+esc(step?.status||"Preview only")+'<br>'+esc(step?.at||"")+'</p>'+
       (link?'<a target="_blank" rel="noopener" href="'+esc(url)+'/timeline">Open timeline →</a>':'')+'</div>';
   }).join("");
@@ -547,7 +619,8 @@ function runway(){
 
 /* run */
 async function runDecision(seeded=false,stayHere=false){
-  if($("runBtn").disabled)return;
+  if(busy)return;lock(true);
+  $("heroFeedback").textContent="Novi is comparing three futures…";
   $("heroRun").disabled=$("wake").disabled=true;
   if(seeded){
     branches(state.data,true);
@@ -570,22 +643,22 @@ async function runDecision(seeded=false,stayHere=false){
     const data=await res.json();
     if(!res.ok)throw new Error(data.error||("HTTP "+res.status));
     state.chosen=null;day=seeded?4:2;round=0;
-    renderAll(data);
+    renderAll(data);startAgent(data);syncInputs(data.base_self);
     status.textContent=`✓ Run complete. Forks: ${data.fork_orchestration.mode} · Box: ${data.box.mode} · `+
       `disagreement ${data.disagreement_check.ok?"passed":"FAILED"}.`;
     $("wakeStatus").textContent=data.fork_orchestration.mode;
-    if(!stayHere)$("timelinesSection").scrollIntoView();
+    if(!stayHere)$("novi").scrollIntoView();else $("proof").scrollIntoView();
   }catch(err){
     branches(state.data); $("wakeStatus").textContent="Run failed. No new receipts.";
     if(err instanceof TypeError){ /* offline / file:// fallback */
-      state.chosen=null;renderAll(SEEDED); $("wakeStatus").textContent="Offline · SIMULATED Maya preview"; $("timelinesSection").scrollIntoView();
+      state.chosen=null;renderAll(SEEDED);startAgent(SEEDED); $("wakeStatus").textContent="Offline · SIMULATED Maya preview"; $("timelinesSection").scrollIntoView();
       status.textContent="Standalone mode: showing the seeded Maya demo offline. "+
         "Start `python3 app.py` (or open the Sprite demo) for live runs + Box receipts.";
     }else{
       status.className="status error";
       status.textContent="Run failed: "+err.message;
     }
-  }finally{btn.disabled=$("heroRun").disabled=$("wake").disabled=false;}
+  }finally{lock(false);$("heroFeedback").textContent="";}
 }
 $("runForm").addEventListener("submit",e=>{e.preventDefault();runDecision();});
 $("edit").onclick=()=>{$("editPanel").open=true;$("run").scrollIntoView();};
@@ -600,7 +673,7 @@ async function copySummary(){
 $("copyShare").onclick=$("copyEnding").onclick=copySummary;
 
 /* first paint: seeded story, instantly, online or off */
-renderAll(SEEDED);
+renderAll(SEEDED);startAgent(SEEDED);
 if(location.protocol!=="file:"){
   fetch("/api/proof").then(r=>r.ok?r.json():null).then(config=>{
     if(config?.proof && state.data===SEEDED && !$("runBtn").disabled){

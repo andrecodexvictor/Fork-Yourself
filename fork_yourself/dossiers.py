@@ -56,7 +56,7 @@ class Dossier:
             "",
             "## 90-day diary",
         ]
-        lines += [f"- **{d['when']}** — {d['entry']}" for d in self.diary]
+        lines += [f"- **{d['when']}** · {d['entry']}" for d in self.diary]
         for title, items in [
             ("Costs", self.costs),
             ("Risks", self.risks),
@@ -94,7 +94,7 @@ def _template_dossier(base: BaseSelf, timeline: dict[str, str]) -> Dossier:
         diary = [
             {"when": "Day 1", "entry": "I saved the resignation email as a draft. I slept through the night."},
             {"when": "Day 30", "entry": "Payday. I bought a second monitor for the company I keep meaning to start."},
-            {"when": "Day 60", "entry": "I spent another lunch break sketching a product. I still haven’t shown it to anyone."},
+            {"when": "Day 60", "entry": f"I spent another lunch break sketching a product. My savings are still at ${base.budget_usd:,.0f}. Nobody has seen the sketch."},
             {"when": "Day 90", "entry": "I opened the draft again. The only thing I changed was the date."},
         ]
         costs = ["90 days without a customer test", f"I left {runway} months of savings untouched."]
@@ -123,13 +123,22 @@ def _template_dossier(base: BaseSelf, timeline: dict[str, str]) -> Dossier:
                   "I also wish you’d been here on day 60, when I counted what was left three times.")
         if burn and cushion == 3 * burn:
             diary[-1]["entry"] = "My first invoice cleared just before I hit my reserve. I took a screenshot."
+        if "No sales for 90 days" in base.assumptions and cushion >= 3 * burn:
+            diary[-1]["entry"] = "Day 90. Nobody has paid. I put the prototype away and booked a call with my old team."
+            letter = "I wanted a buyer. Instead I got an answer. Three months of silence was enough to change my mind."
         if burn and cushion < 3 * burn:
             stop_day = max(0, round(30 * cushion / burn))
+            if stop_day == 0:
+                diary[0]["entry"] = "I checked my savings before hitting send. I had no room above my reserve, so I kept the draft."
             for row in diary:
                 day = int(row["when"].split()[1])
-                if day >= stop_day:
+                if day >= stop_day and stop_day == 0 and day > 1:
+                    row["entry"] = "I kept working and rebuilding my savings before taking the leap."
+                elif day >= stop_day and stop_day > 0:
                     row["entry"] = f"By day {stop_day} I had reached my reserve floor. I paused the build."
             diary[-1]["entry"] = "I called my old team. I’d promised myself I would stop at the reserve floor."
+            if not stop_day:
+                diary[-1]["entry"] = "I kept my paycheck. I couldn’t fund this experiment without dipping into my reserve."
             letter = "I wrote down my reserve floor while I was brave. I needed it when I was tired. I kept that promise to you."
     else:
         diary = [
@@ -146,6 +155,11 @@ def _template_dossier(base: BaseSelf, timeline: dict[str, str]) -> Dossier:
                    "Stay: by day 90, what evidence will you have beyond another 3 paychecks?"]
         letter = ("I sent an email tonight. It went to a customer, not my boss. "
                   "Two people asked for a price. Tomorrow I’ll ask one of them to pay.")
+        if "No sales for 90 days" in base.assumptions:
+            diary[-1]["entry"] = "Two proposals out. Still no buyers. I put the resignation on hold and asked why."
+            letter = "Nobody paid, but I still have my salary. Tomorrow I’ll call the people who said no."
+        if cushion < 3 * burn:
+            costs.append(f"I still need ${3 * burn - cushion:,.0f} to fund a 90-day test without touching my reserve.")
     must.append(f"I’ll revisit the decision on {base.deadline}.")
     if base.values:
         costs.append(f"I weighed {base.values[0]} against {base.values[-1]}." if len(base.values)>1
@@ -231,7 +245,7 @@ def decision_map(dossiers: list[Dossier]) -> dict[str, Any]:
 def merge_ritual(dossiers: list[Dossier], chosen_key: str = "later") -> dict[str, Any]:
     chosen = next(d for d in dossiers if d.key == chosen_key)
     lessons = [
-        f"From {d.name} — {d.kill_criteria[0]}" for d in dossiers if d.key != chosen_key
+        f"From {d.name} · {d.kill_criteria[0]}" for d in dossiers if d.key != chosen_key
     ]
     metrics = {key: round(sum(d.scores[key] for d in dossiers) / len(dossiers), 2)
                for key in ("downside", "regret", "reversibility")}

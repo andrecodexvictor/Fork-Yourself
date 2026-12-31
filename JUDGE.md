@@ -1,17 +1,15 @@
-# One minute with Maya
+# One minute with Novi
 
-Use the v4 base service or run `python3 scripts/rehearse.py --port 8090` locally. All inputs are fictional.
+Maya has a resignation email in Drafts. She has $13,200 saved and spends $2,200 a month. See how one number can change her next move.
 
-| Time | Action | Evidence |
+| Time | Try it | Look for |
 | --- | --- | --- |
-| 0–10s | Click **Wake the clones**. | Novi splits into Stay, Leap and Later. Read the status under each name. Later is the base. |
-| 10–20s | Click **See proof**. Open two timeline links. | Same input fingerprint, different diary and originating service. Check each Box ID and read-back label. A saved receipt is a previous upload. |
-| 20–35s | Click **Run Maya’s decision** and select **Day 60**. | Starting with $13,200 and spending $2,200 monthly leaves $8,800. Only $2,200 remains above the reserve. |
-| 35–45s | Open **Decision map** and switch challenges. Compare the six challenges and the five measures. | Stay is easiest to undo. What does it cost in regret? |
-| 45–60s | Select **Letters** and click **Merge this timeline**. Try **Sweater Mode** for the encore. | Two stop rules survive, one sweater appears. **Copy my ending** copies the result without posting it. |
+| 0–10s | Choose **Run with Novi** and **See proof**. | In the private-fork setup, Stay and Leap show saved runs and Later runs on the base. Check each origin, Box ID and read-back status. |
+| 10–20s | Go to **Ask Novi** and select **Maximize upside**. | Leap is viable at the very edge. With zero sales, $13,200 minus three months of spending leaves exactly the $6,600 reserve. |
+| 20–35s | Type **I have $8,000 saved** and open **Check the math**. | With no sales the day-90 balance would be $1,400. The $5,200 gap rules out quitting now. Novi suggests a paid pilot while keeping the job. |
+| 35–45s | Try **No sales for 90 days** or **Switch priority**. Compare day 60 and the decision map. | The simulation changes locally. Each path challenges both alternatives. |
+| 45–60s | Use **Run with Novi** at the top again. Read **Letters** and select **Merge this timeline** under Leap in 6 months. | Maya writes to a customer. A single sweater carries the trade-offs. Keep a stop rule from each of the two lives left behind. |
 
-**Reality check.** The local rehearsal runs three Python processes, with SIMULATED forks and LOCAL-ONLY receipts. Real services require three reachable Sprite endpoints. A successful Box write requires a gateway receipt with an ID. Only a verified read-back opens a matched copy. Missing evidence stays visible.
+Novi is a rules-based agent for one fictional career decision. Calendar entries are imagined possibilities. Cash arithmetic, the active priority and the stop rules drive the recommendation. **Reset to Maya** restores the local inputs. **Run with Novi** reloads the original scenario with archive evidence where configured.
 
-**Try a counterfactual.** Click **Edit scenario** and change the fictional savings to $4,000. The early reserve stop changes Leap’s diary, risk bars and merged sweater. This edit runs locally on the server.
-
-**Reproduce.** Run `python3 tests/smoke_test.py` then `python3 tests/test_timelines.py`. The latter tests real loopback requests and simulated Box responses without external credentials.
+For a rehearsal run `python3 scripts/rehearse.py --port 8090` and open http://127.0.0.1:8090. Local rehearsal uses three Python processes and displays SIMULATED and LOCAL-ONLY. A Box file ID confirms an upload, a saved receipt records an earlier upload, and only **verified** means the downloaded bytes matched.

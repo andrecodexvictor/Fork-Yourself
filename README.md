@@ -8,11 +8,17 @@ One Maya keeps her paycheck. Another lands a customer just as her savings hit th
 
 Read the letters. Challenge the assumptions. Choose one life and carry two lessons into it. Novi knits the trade-offs into a sweater you can wear.
 
-<img src="assets/mascot.webp" width="240" alt="Novi, a decision agent woven from three threads">
+<img src="assets/crossroads.webp" width="100%" alt="Novi at three knitted paths leading to a job, a startup and a writing desk">
 
 [Hosted demo](https://fork-yourself-car3b.sprites.app) · [One-minute judge guide](JUDGE.md) · [Run the source](#run-the-source)
 
-This source is version 4. Check the hosted [health response](https://fork-yourself-car3b.sprites.app/health) before comparing it with this build. The per-worker endpoints require v3 or later. The Novi interface requires v4.
+Version **6**. Check the [hosted version](https://fork-yourself-car3b.sprites.app/health) before comparing the deployment with this source.
+
+## Ask Novi
+
+Click **Run with Novi**, choose **Maximize upside**, then type **I have $8,000 saved**. Open **Check the math**. With no revenue, Maya would be $5,200 below her reserve on day 90. Novi switches from Leap to a six-month test. Try **I spend $1,800 a month**, **No sales for 90 days**, or **Switch priority**.
+
+The Python agent in [novi.py](fork_yourself/novi.py) interprets a limited set of intents, simulates cash at days 30, 60 and 90, excludes options that violate the reserve or the sales deadline, then ranks eligible futures for safety, upside or demand evidence. The browser sends the scenario and preference each turn. No chat history database is required. Fictional inputs only.
 
 ## Follow the evidence
 
@@ -22,7 +28,7 @@ This source is version 4. Check the hosted [health response](https://fork-yourse
 | Leap | fork-yourself-leap | Month-two cash and the three-month reserve |
 | Leap in 6 months | fork-yourself (base) | Evidence of willingness to pay |
 
-In the distributed demo, **Wake the clones** requests a dossier from each existing service. Each reads its own fictional checkpoint file and generates its own timeline. Open **See proof** to compare service names, timestamps, fingerprints and individual Box receipts. An equal fingerprint establishes equal normalized inputs. The checkpoint label comes from the operator. It does not independently establish Fly ancestry.
+**Run with Novi** loads the original scenario. With private forks, the operator runs Stay and Leap on their own Sprites during preparation, then the base reads the two timestamped exports and runs Later on demand. The labels distinguish saved runs, live responses and simulated data. With authorized direct worker URLs the base can instead request all three timelines concurrently. Each reads its own fictional checkpoint file and generates its own timeline. Open **See proof** to compare service names, timestamps, fingerprints and individual Box receipts. An equal fingerprint establishes equal normalized inputs. The checkpoint label comes from the operator. It does not independently establish Fly ancestry.
 
 Each worker sends its own Markdown to the Sprites Box connector. The gateway holds the key. A confirmed upload has a Box file ID. A verified read-back means the returned bytes matched the submitted dossier. Unavailable and mismatched reads are distinct from failed uploads. Repeated runs reuse saved receipts for identical content. The merge is a story choice and never deletes a Sprite.
 
@@ -32,15 +38,19 @@ Python 3.10+ and its standard library are enough. No account, card, API key or p
 
 ```sh
 python3 tests/smoke_test.py
-python3 tests/test_timelines.py
+python3 -m unittest discover -s tests
 python3 scripts/rehearse.py --port 8090
 ```
 
-Open http://127.0.0.1:8090 in the same environment. Rehearsal starts three independent loopback processes, each with a separate directory in data/rehearsal. It clears integration settings, labels forks SIMULATED and saves dossiers LOCAL-ONLY. Stop the group with Ctrl+C.
+Open http://127.0.0.1:8090 in the same environment. From another shell run `python3 scripts/check_demo.py http://127.0.0.1:8090 --run`. Rehearsal starts three independent loopback processes, each with a separate directory in data/rehearsal. It clears integration settings, labels forks SIMULATED and saves dossiers LOCAL-ONLY. Stop the group with Ctrl+C.
 
 For the single-process simulator use `python3 app.py --host 127.0.0.1 --port 8080`. For a CLI run use `python3 scripts/run_forks.py`. Opening index.html directly shows the embedded fictional preview. Refresh that preview and landing.html with `python3 scripts/refresh_demo.py` after changing the model.
 
 ## Configure existing Sprites
+
+For the private-fork workflow see [the v6 operating guide](SPRITES.md). Only the base serves the public app. With FY_CAPTURE_DIR set, the base reads two exported JSON files and skips outgoing worker requests. Saved runs never set real_mode to true.
+
+### Direct HTTP service alternative
 
 Use three already provisioned persistent Sprites with matching checkpoint files and authorized network access. This app never creates, restores or destroys infrastructure. The read-only `bash scripts/setup_sprite.sh` helper uses an authenticated flyctl and FLY_ORG to print file checksums for comparison. It may wake the services.
 
@@ -56,6 +66,6 @@ This is one career decision with editable fictional assumptions. Edits simulate 
 
 The three hem bars encode downside, regret and reversibility on a 0–10 scale. The merged ugliness score is ten times the mean of downside, regret and 10 minus reversibility across all three lives. Sweater Mode turns the volume up without changing the numbers. Novi is both the agent and its original yarn character.
 
-Diaries default to deterministic templates. An optional OpenAI-compatible endpoint for private CLI experiments receives the decision and diary when the model variables are exported. Leave these unset on public services. HTTP requests and distributed workers use no model credentials. The source label distinguishes model edits and fallback.
+Diaries default to deterministic templates. An optional OpenAI-compatible endpoint for private CLI experiments receives the decision and diary when the model variables are exported. With NOVI_MODEL_ENABLED=1 the chat endpoint may additionally send free text to the specified model to classify intent. Keep all model settings unset on public services. The default agent and distributed workflows need no model credentials. The source label distinguishes model edits and fallback.
 
 **I lived three lives. I'm wearing the decision.**
