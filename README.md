@@ -10,9 +10,9 @@ Read the letters. Challenge the assumptions. Choose one life and carry two lesso
 
 <img src="assets/crossroads.webp" width="100%" alt="Novi at three knitted paths leading to a job, a startup and a writing desk">
 
-[Hosted demo](https://fork-yourself-car3b.sprites.app) · [One-minute judge guide](JUDGE.md) · [Run the source](#run-the-source)
+[Watch the 60-second walkthrough](https://github.com/andrecodexvictor/Fork-Yourself/raw/refs/heads/main/demo/Novi-v6-60s.mp4) · [Hosted demo](https://fork-yourself-car3b.sprites.app) · [One-minute judge guide](JUDGE.md) · [Run the source](#run-the-source)
 
-Version **6**. Check the [hosted version](https://fork-yourself-car3b.sprites.app/health) before comparing the deployment with this source.
+The [walkthrough](demo/README.md) shows three local services with Box disabled. Check the [hosted version](https://fork-yourself-car3b.sprites.app/health) before comparing the deployment with this source.
 
 ## Ask Novi
 
